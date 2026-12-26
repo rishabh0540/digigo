@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cocopots by Ritika | The Premium Café Experience in Kamla Nagar, Delhi</title>
+    <meta name="description" content="Discover Cocopots by Ritika. An elegant, women-owned café in Kamla Nagar, Delhi. Serving artisan Mac n Cheese Pizza and specialty pancakes near DU North Campus.">
+    
+    <!-- Luxury Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@200;300;400;600&display=swap" rel="stylesheet">
+
+    <!-- SEO & Local Business Schema -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CafeOrCoffeeShop",
+      "name": "Cocopots by Ritika",
+      "image": "https://lh3.googleusercontent.com/p/AF1QipM-",
+      "url": "https://cocopots-ritika.com",
+      "telephone": "+919911900273",
+      "priceRange": "₹200-400",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "50, Kamla Nehru Marg, Block B, Kamla Nagar",
+        "addressLocality": "Delhi",
+        "postalCode": "110007",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 28.6829,
+        "longitude": 77.2006
+      }
+    }
+    </script>
+
+    <style>
+        :root {
+            --espresso: #1a1412;
+            --mocha: #2d1b14;
+            --gold: #c5a059;
+            --cream: #fcfaf7;
+            --champagne: #f4eee3;
+            --text-muted: #6e5f5a;
+            --transition-reveal: all 1.6s cubic-bezier(0.19, 1, 0.22, 1);
+            --transition-fast: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        /* Essential Fix for Custom Cursor on Mobile */
+        * { box-sizing: border-box; margin: 0; padding: 0; cursor: none; }
+        html { scroll-behavior: smooth; }
+        body { 
+            background-color: var(--cream); 
+            color: var(--espresso); 
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Luxury Typography */
+        h1, h2, h3 { 
+            font-family: 'Cormorant Garamond', serif; 
+            font-weight: 300; 
+            text-transform: none;
+            letter-spacing: -0.01em;
+        }
+
+        .container { width: 90%; max-width: 1100px; margin: 0 auto; }
+
+        /* Custom Luxury Cursor */
+        #cursor {
+            width: 8px; height: 8px; background: var(--gold);
+            border-radius: 50%; position: fixed; pointer-events: none;
+            z-index: 9999; transition: transform 0.1s ease;
+        }
+        #cursor-follower {
+            width: 35px; height: 35px; border: 0.5px solid var(--gold);
+            border-radius: 50%; position: fixed; pointer-events: none;
+            z-index: 9998; transition: transform 0.15s ease;
+        }
+
+        /* Animation Classes */
+        .reveal { opacity: 0; transform: translateY(60px); transition: var(--transition-reveal); will-change: opacity, transform; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Staggered Delay for Lists */
+        .reveal-delay-1 { transition-delay: 0.15s; }
+        .reveal-delay-2 { transition-delay: 0.3s; }
+        .reveal-delay-3 { transition-delay: 0.45s; }
+
+        /* OLD MONEY HERO SECTION */
+        .hero-viewport {
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            background-color: var(--espresso);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-bg-wrap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-bg {
+            width: 100%;
+            height: 100%;
+            /* Changed to a more "Old Money" artisan close-up */
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5)), 
+                        url('https://plus.unsplash.com/premium_photo-1675237625862-d982e7f44696?auto=format&fit=crop&q=80') center/cover no-repeat;
+            transform: scale(1.3);
+            will-change: transform;
+        }
+
+        .hero-content { 
+            z-index: 2; 
+            text-align: center; 
+            color: white;
+            will-change: opacity, transform;
+        }
+        
+        .hero-content h1 { 
+            font-size: clamp(4.5rem, 18vw, 10rem); 
+            margin-bottom: 0px; 
+            font-style: italic; 
+            font-weight: 300;
+            letter-spacing: -0.04em;
+            line-height: 0.9;
+        }
+        
+        .hero-subtitle { 
+            font-size: 0.7rem; 
+            letter-spacing: 0.75em; 
+            text-transform: uppercase; 
+            margin-top: 25px;
+            font-weight: 300; 
+            opacity: 0.75;
+        }
+
+        /* Section Styling */
+        section { padding: 150px 0; }
+        .section-tag { font-size: 0.7rem; letter-spacing: 0.5em; text-transform: uppercase; color: var(--gold); margin-bottom: 25px; display: block; text-align: center; font-weight: 600; }
+        .section-title { font-size: 3.2rem; text-align: center; margin-bottom: 70px; color: var(--mocha); line-height: 1.1; }
+
+        /* Story Block */
+        .story-block { max-width: 780px; margin: 0 auto; text-align: center; }
+        .story-block p { font-size: 1.25rem; color: var(--text-muted); margin-bottom: 35px; font-weight: 300; }
+
+        /* Menu Display */
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px 100px; }
+        .menu-item { border-bottom: 0.5px solid rgba(45, 36, 30, 0.12); padding-bottom: 35px; transition: var(--transition-fast); }
+        .menu-item:hover { transform: translateX(12px); border-bottom-color: var(--gold); }
+        .menu-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+        .menu-header h3 { font-size: 1.7rem; color: var(--mocha); font-weight: 400; }
+        .menu-dots { flex: 1; border-bottom: 1px dotted rgba(0,0,0,0.1); margin: 0 18px; opacity: 0.4; }
+        .menu-price { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.9rem; color: var(--gold); }
+        .menu-desc { font-size: 0.85rem; color: var(--text-muted); font-style: italic; }
+
+        /* Testimonial Carousel */
+        .review-section { background: var(--champagne); position: relative; overflow: hidden; }
+        .carousel-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            padding: 50px 0;
+        }
+        .carousel-container::-webkit-scrollbar { display: none; }
+        .review-card {
+            flex: 0 0 100%;
+            scroll-snap-align: center;
+            text-align: center;
+            padding: 0 12%;
+        }
+        .review-content-wrap { max-width: 850px; margin: 0 auto; }
+        .stars { color: var(--gold); font-size: 1rem; margin-bottom: 20px; letter-spacing: 5px; }
+        .review-text { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-style: italic; line-height: 1.3; margin-bottom: 30px; color: var(--mocha); }
+        .review-author { font-size: 0.8rem; letter-spacing: 0.4em; text-transform: uppercase; font-weight: 600; color: var(--gold); }
+        
+        .carousel-dots { display: flex; justify-content: center; gap: 15px; margin-top: 25px; }
+        .dot { width: 5px; height: 5px; background: #dcd4c8; border-radius: 50%; transition: var(--transition-fast); cursor: pointer; }
+        .dot.active { background: var(--gold); transform: scale(1.6); }
+
+        /* Footer / Atelier Info */
+        footer { background: var(--espresso); color: var(--champagne); padding: 80px 0 120px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+        .footer-col h4 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; margin-bottom: 35px; color: var(--gold); font-weight: 400; }
+        .footer-col p { font-size: 0.9rem; opacity: 0.7; margin-bottom: 15px; font-weight: 300; letter-spacing: 0.05em; }
+        .footer-col a { color: var(--gold); text-decoration: none; border-bottom: 1px solid transparent; transition: var(--transition-fast); }
+        .footer-col a:hover { border-bottom-color: var(--gold); }
+
+        /* Sticky Navigation - Enhanced Luxe Glassmorphism */
+        .sticky-nav { 
+            position: fixed; bottom: 0; left: 0; right: 0; 
+            background: rgba(255, 255, 255, 0.9); 
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            display: flex; 
+            border-top: 1px solid rgba(0,0,0,0.08); 
+            z-index: 1000;
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.12);
+        }
+        .sticky-nav a { 
+            flex: 1; text-align: center; padding: 32px 20px; text-decoration: none; font-size: 0.7rem; 
+            letter-spacing: 0.38em; font-weight: 600; text-transform: uppercase; color: var(--espresso);
+            display: flex; align-items: center; justify-content: center; transition: var(--transition-fast);
+        }
+        .sticky-nav a.highlight { background: var(--espresso); color: white; }
+        .sticky-nav a:active { transform: scale(0.98); }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            * { cursor: auto !important; }
+            #cursor, #cursor-follower { display: none; }
+            section { padding: 100px 0; }
+            .hero-content h1 { font-size: 5rem; }
+            .section-title { font-size: 2.4rem; }
+            .review-text { font-size: 1.6rem; }
+            .sticky-nav a { padding: 25px 10px; font-size: 0.6rem; letter-spacing: 0.2em; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Luxury Cursor Elements -->
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
+
+    <!-- Old Money Hero Section -->
+    <div class="hero-viewport" id="heroViewport">
+        <div class="hero-bg-wrap">
+            <div class="hero-bg" id="heroBg"></div>
+        </div>
+        <div class="hero-content" id="heroContent">
+            <h1>Cocopots</h1>
+            <p class="hero-subtitle">Atelier of Taste</p>
+            <p class="hero-subtitle">New Delhi</p>
+        </div>
+    </div>
+
+    <!-- Atelier Story Section -->
+    <section>
+        <div class="container">
+            <div class="reveal">
+                <span class="section-tag">The Boutique</span>
+                <div class="story-block">
+                    <h2 class="section-title">A Sanctuary for Fine Coffee & Gourmet Comfort</h2>
+                    <p>In the heart of <strong>Kamla Nagar</strong>, Cocopots by Ritika is curated as an urban sanctuary. Favoured by the <strong>Delhi University North Campus</strong> community, we blend neighborhood warmth with boutique sophistication.</p>
+                    <p>From our artisan Mac-N-Cheese creations to our delicate Nutella pancakes, every dish is an obsession with quality, crafted for those who appreciate the finer nuances of taste.</p>
+                    <div style="margin-top: 45px;">
+                        <span style="border: 0.5px solid var(--gold); padding: 14px 28px; font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); font-weight: 600;">Women Owned Atelier</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Signature Collection -->
+    <section id="menu" style="background-color: white;">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-tag">Selection Privée</span>
+                <h2 class="section-title">Les Classiques</h2>
+            </div>
+            
+            <div class="menu-grid">
+                <div class="menu-item reveal reveal-delay-1">
+                    <div class="menu-header">
+                        <h3>Mac-N-Cheese Pizza</h3>
+                        <div class="menu-dots"></div>
+                        <span class="menu-price">₹259</span>
+                    </div>
+                    <p class="menu-desc">Gourmet macaroni gratinated with aged cheddar over an artisan thin-crust base.</p>
+                </div>
+
+                <div class="menu-item reveal reveal-delay-2">
+                    <div class="menu-header">
+                        <h3>Baked Cheese Nachos</h3>
+                        <div class="menu-dots"></div>
+                        <span class="menu-price">₹159</span>
+                    </div>
+                    <p class="menu-desc">Corn tortillas layered with house salsa, herb cheese, and yellow cheddar.</p>
+                </div>
+
+                <div class="menu-item reveal reveal-delay-3">
+                    <div class="menu-header">
+                        <h3>Penne Alfredo</h3>
+                        <div class="menu-dots"></div>
+                        <span class="menu-price">₹239</span>
+                    </div>
+                    <p class="menu-desc">Classic penne tossed in a velvet parmesan white sauce with seasonal greens.</p>
+                </div>
+
+                <div class="menu-item reveal reveal-delay-1">
+                    <div class="menu-header">
+                        <h3>Nutella Pancake Cake</h3>
+                        <div class="menu-dots"></div>
+                        <span class="menu-price">₹169</span>
+                    </div>
+                    <p class="menu-desc">Towers of fluffy pancakes, Nutella drizzle, and Madagascan vanilla ice cream.</p>
+                </div>
+
+                <div class="menu-item reveal reveal-delay-2">
+                    <div class="menu-header">
+                        <h3>Bubble Banoffee</h3>
+                        <div class="menu-dots"></div>
+                        <span class="menu-price">₹179</span>
+                    </div>
+                    <p class="menu-desc">Warm bubble waffle, fresh banana slices, and rich caramel toffee sauce.</p>
+                </div>
+
+                <div class="menu-item reveal reveal-delay-3">
+                    <div class="menu-header">
+                        <h3>Artisan Cold Coffee</h3>
+                        <div class="menu-dots"></div>
+                        <span class="menu-price">₹120</span>
+                    </div>
+                    <p class="menu-desc">Signature double-shot espresso blend, frothed and chilled to perfection.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 100px;" class="reveal">
+                <a href="https://wa.me/919911900273?text=Hi%20Cocopots!%20Can%20I've%20the%20menu%20please?" style="color: var(--gold); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.25em; font-weight: 600; text-transform: uppercase; border-bottom: 1px solid var(--gold); padding-bottom: 10px;">View Full Digital Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Journal -->
+    <section class="review-section">
+        <div class="container">
+            <div class="reveal">
+                <span class="section-tag">The Journal</span>
+                <div class="carousel-container" id="testimonialCarousel">
+                    <div class="review-card">
+                        <div class="review-content-wrap">
+                            <div class="stars">★★★★★</div>
+                            <p class="review-text">"An absolute gem in Kamla Nagar. The Mac-N-Cheese pizza is a masterclass in comfort food. Sophisticated yet welcoming."</p>
+                            <span class="review-author">Neha • DU North Campus</span>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-content-wrap">
+                            <div class="stars">★★★★★</div>
+                            <p class="review-text">"The best Nutella pancakes I've had in Delhi. The aesthetic is so calming, perfect for study sessions or a quiet date."</p>
+                            <span class="review-author">Aarav • SRCC</span>
+                        </div>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-content-wrap">
+                            <div class="stars">★★★★★</div>
+                            <p class="review-text">"Cocopots has become our weekend ritual. The artisan coffee and warm service make it feel like a second home."</p>
+                            <span class="review-author">Simran • Hansraj College</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-dots" id="carouselDots">
+                    <div class="dot active"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Atelier Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid reveal">
+                <div class="footer-col">
+                    <h4>The Location</h4>
+                    <p>50, Kamla Nehru Marg, Block B</p>
+                    <p>Kamla Nagar, Delhi 110007</p>
+                    <p style="margin-top: 30px;"><a href="https://www.google.com/maps/place/Cocopots+by+Ritika/@28.6829728,77.2006194,21z/data=!4m15!1m8!3m7!1s0x390cfdb7ca33cb55:0xa229288a06642266!2sCocopots+by+Ritika!8m2!3d28.6829351!4d77.2006826!10e9!16s%2Fg%2F11h12s9y3r!3m5!1s0x390cfdb7ca33cb55:0xa229288a06642266!8m2!3d28.6829351!4d77.2006826!16s%2Fg%2F11h12s9y3r" target="_blank">Navigate via Maps →</a></p>
+                </div>
+                <div class="footer-col">
+                    <h4>Atelier Hours</h4>
+                    <p>Monday — Sunday</p>
+                    <p>11:00 AM — 10:30 PM</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <p><a href="tel:+919911900273">+91 99119 00273</a></p>
+                    <p><a href="https://www.instagram.com/cocopotsbyritika" target="_blank">Instagram: @cocopotsbyritika</a></p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 100px; border-top: 1px solid rgba(197, 160, 89, 0.08); font-size: 0.65rem; opacity: 0.4; letter-spacing: 0.4em; text-transform: uppercase;">
+                © 2026 Cocopots by Ritika • Boutique Café Experience
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky Navigation Bar -->
+    <div class="sticky-nav">
+        <a href="https://wa.me/919911900273?text=Hi%20Cocopots!%20I'd%20like%20to%20reserve%20a%20table%20today%20with%20the%2010%%20discount%20offer!">Reserve Table (10% Off)</a>
+        <a href="https://www.google.com/maps/place/Cocopots+by+Ritika/@28.6829728,77.2006194,21z/data=!4m15!1m8!3m7!1s0x390cfdb7ca33cb55:0xa229288a06642266!2sCocopots+by+Ritika!8m2!3d28.6829351!4d77.2006826!10e9!16s%2Fg%2F11h12s9y3r!3m5!1s0x390cfdb7ca33cb55:0xa229288a06642266!8m2!3d28.6829351!4d77.2006826!16s%2Fg%2F11h12s9y3r" class="highlight">Get Directions</a>
+    </div>
+
+    <script>
+        // Custom Luxury Cursor Logic
+        const cursor = document.getElementById('cursor');
+        const follower = document.getElementById('cursor-follower');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            setTimeout(() => {
+                follower.style.left = (e.clientX - 17) + 'px';
+                follower.style.top = (e.clientY - 17) + 'px';
+            }, 60);
+        });
+
+        // HERO ZOOM OUT & FADE EFFECT
+        const heroBg = document.getElementById('heroBg');
+        const heroContent = document.getElementById('heroContent');
+        const heroViewport = document.getElementById('heroViewport');
+
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.scrollY;
+            const viewportHeight = window.innerHeight;
+            
+            if (scrollPos <= viewportHeight) {
+                // Background Zoom: 1.3 -> 1.0
+                const scaleVal = 1.3 - (scrollPos / viewportHeight) * 0.3;
+                heroBg.style.transform = `scale(${Math.max(1, scaleVal)})`;
+                
+                // Content Fade & Slight Rise: 1.0 -> 0.0
+                const opacityVal = 1 - (scrollPos / (viewportHeight * 0.75));
+                const translateVal = (scrollPos / viewportHeight) * -70;
+                
+                heroContent.style.opacity = Math.max(0, opacityVal);
+                heroContent.style.transform = `translateY(${translateVal}px)`;
+            }
+        });
+
+        // REVEAL ON SCROLL LOGIC
+        const observerOptions = { 
+            threshold: 0.15, 
+            rootMargin: '0px 0px -40px 0px' 
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Testimonial Carousel Sync Logic
+        const carousel = document.getElementById('testimonialCarousel');
+        const dots = document.querySelectorAll('.dot');
+
+        carousel.addEventListener('scroll', () => {
+            const index = Math.round(carousel.scrollLeft / carousel.offsetWidth);
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+        });
+
+        dots.forEach((dot, i) => {
+            dot.addEventListener('click', () => {
+                carousel.scrollTo({ left: i * carousel.offsetWidth, behavior: 'smooth' });
+            });
+        });
+
+        // Hover Effect on Cursor for Interactive Elements
+        document.querySelectorAll('a, .dot').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                follower.style.transform = 'scale(1.8)';
+                follower.style.background = 'rgba(197, 160, 89, 0.1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                follower.style.transform = 'scale(1)';
+                follower.style.background = 'none';
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verdant Interiors | Premium Design Studio</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+        .dark-glass { background: rgba(17, 24, 39, 0.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+        .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+        .animate-float { animation: float 4s ease-in-out infinite; }
+        .service-card-visual { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .service-card-visual:hover { transform: translateY(-4px); }
+        input:focus { transform: scale(1.01); }
+        button:active { transform: scale(0.96); }
+    </style>
+</head>
+<body class="bg-[#F5F5F7] text-[#1D1D1F] overflow-x-hidden antialiased">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // --- CONFIGURATION ---
+        // Ensure this URL is from a deployment set to "Anyone" access
+        const G_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbztEixPQeXI30d6CuIF_sxQKz_h5ke0at29ZXXio4U_dZe8ToIQHDlB3u9oGiDsVwh7nw/exec"; 
+        const WHATSAPP_NUMBER = "9810974035";
+
+        // --- ICONS ---
+        const LeafIcon = () => (
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                <path d="M2 21c0-3 1.85-5.36 5.08-6C10.9 14.36 12 15 12 18s-1.1 3.64-4.92 4c-3.23.36-5.08-1-5.08-4Z"/>
+                <path d="M11 20c1.33-1 2.5-3.5 2.5-6"/>
+            </svg>
+        );
+        const ArrowIcon = () => (
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+        );
+        const ChevronLeft = () => (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M15 18l-6-6 6-6"/>
+            </svg>
+        );
+        const ChevronRight = () => (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M9 18l6-6-6-6"/>
+            </svg>
+        );
+        const StarIcon = () => (
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="#F59E0B" stroke="#F59E0B">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+        );
+
+        const SERVICES = [
+            { id: 'res', title: 'Residential', icon: '🏠', desc: 'Private luxury homes crafted for everyday serenity.', msg: 'I want to discuss a Residential Interior project.' },
+            { id: 'com', title: 'Commercial', icon: '🏢', desc: 'Modern office spaces designed for productivity & brand identity.', msg: 'I am looking for Commercial Design services.' },
+            { id: 'ren', title: 'Renovation', icon: '🛠️', desc: 'Complete structural and aesthetic home makeovers.', msg: 'I need a full property Renovation.' },
+            { id: 'con', title: 'Consultation', icon: '✨', desc: 'Personalized styling, lighting & spatial advisory.', msg: 'I want to book a Design Consultation.' }
+        ];
+
+        const STATS = [
+            { label: "Design Projects", value: "450+" },
+            { label: "Awards Won", value: "12" },
+            { label: "Cities", value: "05" }
+        ];
+
+        const TESTIMONIALS = [
+            { name: "Anita Sharma", role: "Homeowner, South Delhi", text: "The team captured my vision perfectly. Every corner radiates warmth and calm—it's not just a house, it's a sanctuary." },
+            { name: "Rahul Verma", role: "CEO, Tech Hub Gurgaon", text: "Stunning aesthetic with an obsessive focus on functionality. Our new workspace looks incredible and boosts daily team morale." },
+            { name: "Meera Krishnan", role: "Villa Owner, Vasant Vihar", text: "From spatial planning to bespoke sustainable furniture, Verdant delivered ahead of schedule with zero stress." },
+            { name: "Vikramaditya Singh", role: "Restaurateur", text: "Their lighting design and material palette transformed our flagship dining space into an unforgettable guest experience." },
+            { name: "Priya & Kabir Nair", role: "Penthouse Renovation", text: "They maximized natural light and ventilation in ways we never imagined possible. Truly world-class craftsmanship." }
+        ];
+
+        function App() {
+            const [selectedService, setSelectedService] = useState(null);
+            const [formData, setFormData] = useState({ name: '', phone: '' });
+            const [loading, setLoading] = useState(false);
+            const [submitted, setSubmitted] = useState(false);
+
+            // Carousel state & responsive visible slides count
+            const [currentSlide, setCurrentSlide] = useState(0);
+            const [slidesToShow, setSlidesToShow] = useState(1);
+            const [touchStartX, setTouchStartX] = useState(null);
+
+            useEffect(() => {
+                const updateSlidesToShow = () => {
+                    if (window.innerWidth >= 1024) {
+                        setSlidesToShow(3);
+                    } else if (window.innerWidth >= 768) {
+                        setSlidesToShow(2);
+                    } else {
+                        setSlidesToShow(1);
+                    }
+                };
+                updateSlidesToShow();
+                window.addEventListener('resize', updateSlidesToShow);
+                return () => window.removeEventListener('resize', updateSlidesToShow);
+            }, []);
+
+            const maxSlideIndex = Math.max(0, TESTIMONIALS.length - slidesToShow);
+
+            useEffect(() => {
+                if (currentSlide > maxSlideIndex) {
+                    setCurrentSlide(maxSlideIndex);
+                }
+            }, [slidesToShow, maxSlideIndex, currentSlide]);
+
+            // Auto-advance carousel every 5 seconds
+            useEffect(() => {
+                const timer = setInterval(() => {
+                    setCurrentSlide(prev => (prev >= maxSlideIndex ? 0 : prev + 1));
+                }, 5000);
+                return () => clearInterval(timer);
+            }, [maxSlideIndex]);
+
+            const nextSlide = () => {
+                setCurrentSlide(prev => (prev >= maxSlideIndex ? 0 : prev + 1));
+            };
+
+            const prevSlide = () => {
+                setCurrentSlide(prev => (prev <= 0 ? maxSlideIndex : prev - 1));
+            };
+
+            const handleTouchStart = (e) => {
+                setTouchStartX(e.touches[0].clientX);
+            };
+
+            const handleTouchEnd = (e) => {
+                if (touchStartX === null) return;
+                const diff = touchStartX - e.changedTouches[0].clientX;
+                if (diff > 45) nextSlide();
+                if (diff < -45) prevSlide();
+                setTouchStartX(null);
+            };
+
+            const handleSend = async (e) => {
+                e.preventDefault();
+                if (!selectedService || !formData.name || !formData.phone) return;
+                
+                setLoading(true);
+
+                const payload = {
+                    name: formData.name,
+                    phone: formData.phone,
+                    service: selectedService.title,
+                    timestamp: new Date().toLocaleString()
+                };
+
+                try {
+                    // Send to Google Sheets (POSTing to Apps Script)
+                    if (G_SCRIPT_URL && G_SCRIPT_URL.includes("script.google.com")) {
+                        await fetch(G_SCRIPT_URL, {
+                            method: 'POST',
+                            mode: 'no-cors', // Essential for Google Apps Script redirects
+                            cache: 'no-cache',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+                    }
+
+                    // Prepare WhatsApp Link
+                    const waMsg = `${selectedService.msg}\n\n*Client Details:*\nName: ${formData.name}\nPhone: ${formData.phone}`;
+                    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+
+                    setSubmitted(true);
+                    
+                    // Small delay to show "Details Saved" state before redirecting
+                    setTimeout(() => {
+                        window.location.href = waUrl;
+                    }, 1000);
+
+                } catch (err) {
+                    console.error("Submission error:", err);
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            const scrollToSection = (id) => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.scrollIntoView({ behavior: 'smooth' });
+                }
+            };
+
+            // Allows clicking an expertise card to pre-select it in the booking form and scroll down
+            const handleServiceSelectAndScroll = (service) => {
+                setSelectedService(service);
+                scrollToSection('booking');
+            };
+
+            return (
+                <div className="min-h-screen bg-[#F5F5F7] flex flex-col items-center">
+                    {/* Responsive Wrapper: Full width on mobile, elegant elevated container on desktop */}
+                    <main className="w-full max-w-7xl bg-white min-h-screen shadow-xl lg:my-6 lg:rounded-[2.5rem] lg:overflow-hidden relative pb-28 lg:pb-16">
+                        
+                        {/* Sticky Navigation Header */}
+                        <nav className="sticky top-0 z-50 glass border-b border-gray-100/80 px-6 md:px-12 lg:px-16 py-4 md:py-5 flex justify-between items-center">
+                            <div className="flex items-center gap-2.5 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+                                <div className="w-9 h-9 bg-emerald-600 rounded-xl flex items-center justify-center text-white shadow-lg shadow-emerald-200">
+                                    <LeafIcon />
+                                </div>
+                                <span className="font-bold text-xl tracking-tight text-gray-900">Verdant</span>
+                            </div>
+
+                            {/* Desktop/Tablet Quick Navigation Links */}
+                            <div className="hidden md:flex items-center gap-8 text-sm font-medium text-gray-500">
+                                <button onClick={() => scrollToSection('expertise')} className="hover:text-emerald-600 transition-colors">Expertise</button>
+                                <button onClick={() => scrollToSection('testimonials')} className="hover:text-emerald-600 transition-colors">Client Trust</button>
+                                <button onClick={() => scrollToSection('booking')} className="hover:text-emerald-600 transition-colors">Book a Visit</button>
+                            </div>
+
+                            <button 
+                                onClick={() => scrollToSection('booking')} 
+                                className="text-emerald-700 font-semibold text-xs md:text-sm px-5 py-2.5 rounded-full bg-emerald-50 hover:bg-emerald-100 active:bg-emerald-200 transition-colors"
+                            >
+                                Contact
+                            </button>
+                        </nav>
+
+                        {/* Hero Section: 1-col on mobile, 2-col split on tablet & desktop */}
+                        <section className="px-6 md:px-12 lg:px-16 pt-10 md:pt-16 pb-12 lg:pb-20">
+                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                                
+                                {/* Left Content Column */}
+                                <div className="lg:col-span-6 flex flex-col items-start">
+                                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-emerald-50 text-emerald-700 text-[10px] md:text-xs font-bold rounded-full mb-6 uppercase tracking-widest">
+                                        <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                                        Premium Design Studio
+                                    </div>
+                                    
+                                    <h1 className="text-[40px] sm:text-5xl lg:text-6xl font-bold tracking-tight text-gray-900 leading-[1.08] mb-6">
+                                        Spaces that <br/>
+                                        <span className="text-emerald-600">Inspire Soul.</span>
+                                    </h1>
+                                    
+                                    <p className="text-gray-500 text-lg md:text-xl mb-8 leading-relaxed max-w-lg">
+                                        Sustainable, minimalist, and high-end interiors tailored to your personality and architectural rhythm.
+                                    </p>
+
+                                    {/* Desktop Primary Action Buttons */}
+                                    <div className="hidden sm:flex items-center gap-4 mb-10">
+                                        <button 
+                                            onClick={() => scrollToSection('booking')}
+                                            className="bg-emerald-600 hover:bg-emerald-700 text-white px-7 py-4 rounded-2xl font-semibold text-sm shadow-lg shadow-emerald-600/20 transition-all flex items-center gap-2.5"
+                                        >
+                                            Book Free Consultation
+                                            <ArrowIcon />
+                                        </button>
+                                        <button 
+                                            onClick={() => scrollToSection('expertise')}
+                                            className="px-6 py-4 rounded-2xl font-semibold text-sm text-gray-700 bg-gray-100 hover:bg-gray-200/70 transition-all"
+                                        >
+                                            Explore Services
+                                        </button>
+                                    </div>
+
+                                    {/* Quick Stats: Integrated cleanly below hero copy on desktop, full width on mobile */}
+                                    <div className="w-full grid grid-cols-3 gap-3 md:gap-4 pt-2">
+                                        {STATS.map((s, i) => (
+                                            <div key={i} className="text-center lg:text-left p-4 md:p-5 rounded-3xl bg-gray-50/80 border border-gray-100">
+                                                <div className="text-xl md:text-2xl lg:text-3xl font-bold text-emerald-600">{s.value}</div>
+                                                <div className="text-[9px] md:text-[11px] text-gray-400 font-bold uppercase tracking-wider mt-1">{s.label}</div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {/* Right Showcase Image Column (Clean visual without redundant CTA overlay) */}
+                                <div className="lg:col-span-6">
+                                    <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/4.3] group">
+                                        <img 
+                                            src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=1200" 
+                                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+                                            alt="The Sage Residence Interior Design" 
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent pointer-events-none" />
+                                        <div className="absolute top-5 left-5 glass px-4 py-1.5 rounded-full">
+                                            <span className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-gray-800">
+                                                The Sage Residence
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </section>
+
+                        {/* Expertise Showcase: 1-col mobile, 2-col tablet, 4-col desktop */}
+                        <section id="expertise" className="px-6 md:px-12 lg:px-16 py-12 lg:py-20 bg-emerald-50/40">
+                            <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-12 gap-4">
+                                <div>
+                                    <span className="text-emerald-600 font-bold text-xs uppercase tracking-widest block mb-2">What We Do</span>
+                                    <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900">Our Expertise</h2>
+                                </div>
+                                <p className="text-gray-500 text-sm md:text-base max-w-md">
+                                    Select any discipline below to customize your consultation brief instantly.
+                                </p>
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+                                {SERVICES.map(s => (
+                                    <div 
+                                        key={s.id} 
+                                        onClick={() => handleServiceSelectAndScroll(s)}
+                                        className="service-card-visual cursor-pointer p-6 md:p-7 rounded-[2rem] bg-white border border-emerald-100/80 flex sm:flex-col items-center sm:items-start gap-5 shadow-sm hover:shadow-xl hover:border-emerald-300 group"
+                                    >
+                                        <div className="text-3xl bg-emerald-50 group-hover:bg-emerald-600 group-hover:scale-110 transition-all w-14 h-14 md:w-16 md:h-16 rounded-2xl flex items-center justify-center shrink-0">
+                                            {s.icon}
+                                        </div>
+                                        <div>
+                                            <h3 className="font-bold text-lg text-gray-900 group-hover:text-emerald-700 transition-colors mb-1">{s.title}</h3>
+                                            <p className="text-xs md:text-sm text-gray-500 leading-relaxed">{s.desc}</p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </section>
+
+                        {/* Testimonials Carousel: Responsive 1 / 2 / 3 cards per view with swipe & controls */}
+                        <section id="testimonials" className="px-6 md:px-12 lg:px-16 py-12 lg:py-20">
+                            <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 md:mb-12 gap-4">
+                                <div>
+                                    <span className="text-emerald-600 font-bold text-xs uppercase tracking-widest block mb-2">Testimonials</span>
+                                    <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900">Client Trust</h2>
+                                </div>
+
+                                {/* Carousel Navigation Arrows */}
+                                <div className="flex items-center gap-3 self-end sm:self-auto">
+                                    <button 
+                                        onClick={prevSlide}
+                                        aria-label="Previous testimonial"
+                                        className="w-11 h-11 rounded-full border border-gray-200 bg-white hover:bg-emerald-50 hover:border-emerald-200 text-gray-700 hover:text-emerald-700 flex items-center justify-center transition-all shadow-sm"
+                                    >
+                                        <ChevronLeft />
+                                    </button>
+                                    <button 
+                                        onClick={nextSlide}
+                                        aria-label="Next testimonial"
+                                        className="w-11 h-11 rounded-full border border-gray-200 bg-white hover:bg-emerald-50 hover:border-emerald-200 text-gray-700 hover:text-emerald-700 flex items-center justify-center transition-all shadow-sm"
+                                    >
+                                        <ChevronRight />
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* Carousel Track */}
+                            <div 
+                                className="overflow-hidden -mx-3"
+                                onTouchStart={handleTouchStart}
+                                onTouchEnd={handleTouchEnd}
+                            >
+                                <div 
+                                    className="flex transition-transform duration-500 ease-out"
+                                    style={{ transform: `translateX(-${currentSlide * (100 / slidesToShow)}%)` }}
+                                >
+                                    {TESTIMONIALS.map((t, i) => (
+                                        <div 
+                                            key={i} 
+                                            className="px-3 shrink-0"
+                                            style={{ width: `${100 / slidesToShow}%` }}
+                                        >
+                                            <div className="h-full bg-gray-50/80 p-7 md:p-8 rounded-[2rem] border border-gray-100 shadow-sm flex flex-col justify-between hover:border-emerald-200/70 transition-colors">
+                                                <div>
+                                                    <div className="flex gap-1 mb-4">
+                                                        {[...Array(5)].map((_, j) => <StarIcon key={j} />)}
+                                                    </div>
+                                                    <p className="text-gray-700 text-sm md:text-base italic leading-relaxed mb-6">"{t.text}"</p>
+                                                </div>
+                                                <div className="flex items-center gap-3.5 pt-4 border-t border-gray-200/60">
+                                                    <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold text-sm shrink-0">
+                                                        {t.name[0]}
+                                                    </div>
+                                                    <div>
+                                                        <div className="text-sm md:text-base font-bold text-gray-900">{t.name}</div>
+                                                        <div className="text-[11px] text-gray-400 font-bold uppercase tracking-wider">{t.role}</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Carousel Pagination Dots */}
+                            <div className="flex justify-center items-center gap-2 mt-8">
+                                {[...Array(maxSlideIndex + 1)].map((_, idx) => (
+                                    <button
+                                        key={idx}
+                                        onClick={() => setCurrentSlide(idx)}
+                                        aria-label={`Go to slide ${idx + 1}`}
+                                        className={`h-2 rounded-full transition-all duration-300 ${
+                                            currentSlide === idx 
+                                            ? 'w-8 bg-emerald-600' 
+                                            : 'w-2 bg-gray-300 hover:bg-emerald-300'
+                                        }`}
+                                    />
+                                ))}
+                            </div>
+                        </section>
+
+                        {/* Booking Form Section: Centered card on mobile, 2-column split card on desktop */}
+                        <section id="booking" className="px-6 md:px-12 lg:px-16 py-8 lg:py-12">
+                            <div className="bg-gray-900 rounded-[2.5rem] md:rounded-[3rem] p-8 md:p-12 lg:p-16 text-white relative overflow-hidden shadow-2xl">
+                                
+                                {/* Subtle decorative glow for desktop visual depth */}
+                                <div className="hidden lg:block absolute -top-24 -right-24 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                                {submitted && (
+                                    <div className="absolute inset-0 bg-emerald-600 flex flex-col items-center justify-center z-20 text-center p-6 animate-in fade-in">
+                                        <div className="w-16 h-16 md:w-20 md:h-20 bg-white/20 rounded-full flex items-center justify-center mb-4 animate-bounce">
+                                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3">
+                                                <polyline points="20 6 9 17 4 12"/>
+                                            </svg>
+                                        </div>
+                                        <h3 className="text-2xl md:text-3xl font-bold mb-2">Details Saved!</h3>
+                                        <p className="opacity-90 text-sm md:text-base">Redirecting you directly to WhatsApp...</p>
+                                    </div>
+                                )}
+
+                                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
+                                    
+                                    {/* Left Editorial Pitch (Expands on Desktop) */}
+                                    <div className="lg:col-span-5">
+                                        <div className="inline-block px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-[10px] font-bold uppercase tracking-widest mb-4">
+                                            Direct Studio Access
+                                        </div>
+                                        <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 leading-tight">Book a Visit</h2>
+                                        <p className="text-gray-400 text-sm md:text-base leading-relaxed mb-6">
+                                            Capture your requirement below. Once submitted, you will be connected directly with our lead architect on WhatsApp.
+                                        </p>
+                                        <div className="hidden lg:flex flex-col gap-3 pt-4 border-t border-white/10 text-xs text-gray-400">
+                                            <div className="flex items-center gap-2.5">
+                                                <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                                Complimentary 30-minute initial discovery call
+                                            </div>
+                                            <div className="flex items-center gap-2.5">
+                                                <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                                Instant project brief saved to our studio desk
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Right Interactive Lead Form */}
+                                    <div className="lg:col-span-7">
+                                        <form onSubmit={handleSend} className="space-y-6 bg-white/[0.03] p-6 md:p-8 rounded-[2rem] border border-white/10">
+                                            <div className="space-y-3">
+                                                <label className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-gray-400 ml-1">
+                                                    1. Select Service
+                                                </label>
+                                                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-2.5">
+                                                    {SERVICES.map(s => (
+                                                        <button
+                                                            key={s.id}
+                                                            type="button"
+                                                            onClick={() => setSelectedService(s)}
+                                                            className={`py-3.5 px-3 rounded-2xl text-xs font-bold transition-all border ${
+                                                                selectedService?.id === s.id 
+                                                                ? 'bg-emerald-500 border-emerald-400 text-white shadow-lg shadow-emerald-500/25' 
+                                                                : 'bg-white/5 border-white/10 text-white/60 hover:bg-white/10 hover:text-white'
+                                                            }`}
+                                                        >
+                                                            {s.title}
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            </div>
+
+                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                                <div className="space-y-2">
+                                                    <label className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-gray-400 ml-1">
+                                                        2. Full Name
+                                                    </label>
+                                                    <input 
+                                                        required
+                                                        type="text"
+                                                        className="w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-5 text-sm md:text-base text-white placeholder:text-white/25 outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
+                                                        placeholder="Ex. John Doe"
+                                                        value={formData.name}
+                                                        onChange={e => setFormData({...formData, name: e.target.value})}
+                                                    />
+                                                </div>
+
+                                                <div className="space-y-2">
+                                                    <label className="text-[10px] md:text-xs font-bold uppercase tracking-widest text-gray-400 ml-1">
+                                                        3. Phone Number
+                                                    </label>
+                                                    <input 
+                                                        required
+                                                        type="tel"
+                                                        className="w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-5 text-sm md:text-base text-white placeholder:text-white/25 outline-none focus:ring-2 focus:ring-emerald-500 transition-all"
+                                                        placeholder="+91 99999 99999"
+                                                        value={formData.phone}
+                                                        onChange={e => setFormData({...formData, phone: e.target.value})}
+                                                    />
+                                                </div>
+                                            </div>
+
+                                            <button 
+                                                disabled={!selectedService || loading}
+                                                className="w-full bg-emerald-500 hover:bg-emerald-400 px-6 py-4 md:py-5 rounded-2xl font-bold text-sm sm:text-base md:text-lg text-white shadow-xl shadow-emerald-900/40 disabled:bg-gray-800 disabled:text-gray-500 disabled:shadow-none transition-all active:scale-95 flex items-center justify-center gap-2.5 sm:gap-3 whitespace-nowrap mt-2"
+                                            >
+                                                <span>{loading ? "Processing..." : "Chat on WhatsApp"}</span>
+                                                {!loading && <span className="shrink-0"><ArrowIcon /></span>}
+                                            </button>
+                                        </form>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* Footer */}
+                        <footer className="pt-12 pb-6 text-center opacity-40">
+                            <p className="text-[10px] md:text-xs font-bold uppercase tracking-[0.3em]">Verdant Design Studio • 2024</p>
+                        </footer>
+
+                    </main>
+
+                    {/* Floating Fixed CTA: Centered pill on mobile, anchored bottom-right widget on tablet/desktop */}
+                    <div className="fixed bottom-0 left-0 right-0 md:left-auto md:right-8 md:bottom-8 z-[60] p-4 md:p-0 flex justify-center pointer-events-none safe-bottom">
+                        <div className="dark-glass shadow-2xl border border-white/15 p-3.5 md:p-4 rounded-[2.5rem] w-full max-w-[340px] md:w-auto flex items-center justify-between gap-5 pointer-events-auto shadow-emerald-950/20">
+                            <div className="pl-4">
+                                <p className="text-[9px] font-bold text-white/50 uppercase tracking-widest leading-none mb-1">Schedule</p>
+                                <p className="text-emerald-400 font-bold text-xs md:text-sm whitespace-nowrap">Free Consultation</p>
+                            </div>
+                            <button 
+                                onClick={() => scrollToSection('booking')}
+                                className="bg-emerald-500 hover:bg-emerald-400 text-white px-6 py-3.5 rounded-[2rem] font-bold text-xs md:text-sm shadow-xl active:scale-95 transition-all flex items-center gap-2 whitespace-nowrap"
+                            >
+                                Start
+                                <ArrowIcon />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

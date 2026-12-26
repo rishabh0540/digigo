@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bole To Vadapav | Franchise</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom Cartoon / Neobrutalism Styles */
+        :root {
+            --primary-yellow: #FFD500;
+            --primary-orange: #FF5A00;
+            --primary-red: #FF2A2A;
+            --primary-blue: #4A90E2;
+            --primary-green: #39FF14;
+            --bg-light: #FFF8E7;
+            --dark: #111111;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .comic-font {
+            font-family: 'Bangers', cursive;
+            letter-spacing: 1.5px;
+        }
+
+        /* The signature cartoon border & shadow */
+        .cartoon-border {
+            border: 4px solid var(--dark);
+        }
+
+        .cartoon-shadow {
+            box-shadow: 6px 6px 0px var(--dark);
+            transition: all 0.2s ease-in-out;
+        }
+
+        .cartoon-shadow-lg {
+            box-shadow: 10px 10px 0px var(--dark);
+            transition: all 0.2s ease-in-out;
+        }
+
+        .cartoon-shadow-hover:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 10px 10px 0px var(--dark);
+        }
+
+        .cartoon-shadow-hover:active {
+            transform: translate(2px, 2px);
+            box-shadow: 4px 4px 0px var(--dark);
+        }
+
+        .btn-press:active {
+            transform: translate(4px, 4px) !important;
+            box-shadow: 2px 2px 0px var(--dark) !important;
+        }
+
+        /* Floating animation for hero image */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Pattern Backgrounds */
+        .bg-dots {
+            background-image: radial-gradient(var(--dark) 2px, transparent 2px);
+            background-size: 30px 30px;
+        }
+        
+        .bg-stripes {
+            background: repeating-linear-gradient(
+                45deg,
+                var(--primary-yellow),
+                var(--primary-yellow) 20px,
+                #ffde33 20px,
+                #ffde33 40px
+            );
+        }
+
+        /* Custom Input Styling */
+        input, textarea {
+            border: 3px solid var(--dark) !important;
+            box-shadow: 4px 4px 0px var(--dark) !important;
+            transition: all 0.2s ease;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            box-shadow: 6px 6px 0px var(--primary-orange) !important;
+            transform: translate(-2px, -2px);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 pt-4 px-4">
+        <div class="max-w-6xl mx-auto bg-white cartoon-border cartoon-shadow rounded-2xl flex justify-between items-center p-4">
+            <a href="#" class="text-3xl comic-font text-red-600 tracking-wider flex items-center gap-2">
+                <span class="text-4xl">🍔</span> Bole To Vadapav
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex gap-6 items-center font-bold text-lg">
+                <a href="#about" class="hover:text-red-500 transition-colors">Our Story</a>
+                <a href="#branches" class="hover:text-red-500 transition-colors">Branches</a>
+                <a href="#stats" class="hover:text-red-500 transition-colors">The Hype</a>
+                <a href="#contact" class="bg-[#FF5A00] text-white px-6 py-2 rounded-xl cartoon-border cartoon-shadow btn-press hover:bg-red-600">Get Franchise</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden bg-[#FFD500] p-2 rounded-xl cartoon-border cartoon-shadow btn-press">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden absolute top-24 left-4 right-4 bg-white cartoon-border cartoon-shadow-lg rounded-2xl p-4 flex flex-col gap-4 text-center font-bold text-lg">
+            <a href="#about" class="mobile-link p-2 hover:bg-gray-100 rounded-lg">Our Story</a>
+            <a href="#branches" class="mobile-link p-2 hover:bg-gray-100 rounded-lg">Branches</a>
+            <a href="#stats" class="mobile-link p-2 hover:bg-gray-100 rounded-lg">The Hype</a>
+            <a href="#contact" class="mobile-link bg-[#FF5A00] text-white p-3 rounded-xl cartoon-border cartoon-shadow btn-press">Get Franchise</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen bg-stripes pt-32 pb-20 px-4 flex items-center overflow-hidden">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8 z-10 relative">
+                <div class="absolute -top-10 -left-10 bg-[#39FF14] text-xl font-bold p-3 rounded-full cartoon-border cartoon-shadow rotate-12 inline-block comic-font">
+                    DELHI'S CRAZIEST!
+                </div>
+                <h1 class="text-6xl md:text-8xl text-white font-bold leading-none" style="text-shadow: 4px 4px 0px #000, -2px -2px 0px #000, 2px -2px 0px #000, -2px 2px 0px #000;">
+                    BOLE TO <br><span class="text-[#FF2A2A]">VADAPAV!</span>
+                </h1>
+                <p class="text-xl md:text-2xl font-bold bg-white p-4 inline-block cartoon-border cartoon-shadow rounded-xl">
+                    Straight from Mumbai's streets, now rocking Delhi's tastebuds. 🌶️🔥
+                </p>
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="#contact" class="bg-[#FF2A2A] text-white text-2xl comic-font px-8 py-4 rounded-2xl cartoon-border cartoon-shadow-hover btn-press inline-flex items-center gap-2">
+                        Start Your Franchise 🚀
+                    </a>
+                    <a href="https://instagram.com/boletovadapav" target="_blank" class="bg-white text-pink-600 px-6 py-4 rounded-2xl cartoon-border cartoon-shadow-hover btn-press inline-flex items-center gap-2 font-bold text-xl">
+                        <i data-lucide="instagram"></i> Follow Us
+                    </a>
+                </div>
+            </div>
+            <div class="relative flex justify-center items-center h-[400px] md:h-[600px] animate-float z-10">
+                <!-- Funky CSS/SVG Art for Vada Pav -->
+                <div class="relative w-72 h-72 md:w-96 md:h-96">
+                    <!-- Background burst -->
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="absolute inset-0 w-full h-full text-[#FFD500] fill-current animate-pulse opacity-80" style="filter: drop-shadow(4px 4px 0px #000);">
+                      <path d="M42.7,-73.4C55.9,-66.1,67.6,-54.6,76.5,-41.2C85.4,-27.8,91.5,-12.5,88.4,1.8C85.3,16.1,73,29.3,62.1,41.2C51.2,53.1,41.8,63.7,29.6,70.5C17.4,77.3,2.4,80.3,-12.3,79.1C-27,77.9,-41.4,72.6,-53.1,63.1C-64.8,53.6,-73.8,39.9,-79.9,24.6C-86,9.3,-89.2,-7.6,-84.6,-22.4C-80,-37.2,-67.6,-49.9,-54,-57.4C-40.4,-64.9,-25.6,-67.2,-10.7,-68.8C4.2,-70.4,18.4,-71.3,29.3,-71.3C..."/>
+                    </svg>
+                    <!-- Giant Burger/Vadapav Emoji as placeholder for funky art -->
+                    <div class="absolute inset-0 flex justify-center items-center text-[12rem] md:text-[16rem]" style="filter: drop-shadow(8px 8px 0px #000);">
+                        🍔
+                    </div>
+                    <!-- Funky badges -->
+                    <div class="absolute top-10 -right-10 bg-white p-3 rounded-full cartoon-border cartoon-shadow rotate-12 text-2xl">🔥 Spicy!</div>
+                    <div class="absolute bottom-10 -left-10 bg-[#39FF14] p-3 rounded-full cartoon-border cartoon-shadow -rotate-12 text-2xl font-bold">100% Desi</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-[#FF5A00] relative border-y-4 border-black">
+        <div class="max-w-5xl mx-auto px-4 text-center">
+            <h2 class="text-5xl md:text-7xl text-white mb-8" style="text-shadow: 3px 3px 0px #000;">THE VADA PAV REVOLUTION</h2>
+            <div class="bg-white p-8 md:p-12 rounded-3xl cartoon-border cartoon-shadow-lg transform rotate-1 hover:rotate-0 transition-transform">
+                <p class="text-2xl md:text-3xl font-bold leading-relaxed">
+                    We didn't just bring Vada Pav to Delhi. We gave it a <span class="text-[#FF2A2A] comic-font text-4xl inline-block transform -rotate-2">FUNKY MAKEOVER!</span> 
+                    <br><br>
+                    Crispy vadas, pillowy pavs, and chutneys that hit harder than Delhi's summer. "Bole To Vadapav" is more than a snack; it's a vibe, an emotion, and the fastest-growing street-food franchise in the capital!
+                </p>
+                <div class="mt-8 flex justify-center gap-4 text-4xl">
+                    🥔 🍞 🌶️ 😋
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Branches Section -->
+    <section id="branches" class="py-20 bg-dots relative">
+        <div class="max-w-6xl mx-auto px-4">
+            <h2 class="text-5xl md:text-7xl text-center mb-16 bg-white inline-block px-8 py-4 rounded-full cartoon-border cartoon-shadow mx-auto flex w-fit rotate-[-2deg]">
+                OUR HOTSPOTS 📍
+            </h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-[#FFD500] p-6 rounded-3xl cartoon-border cartoon-shadow-hover">
+                    <div class="bg-white border-2 border-black h-48 rounded-2xl mb-4 flex items-center justify-center text-6xl">🏛️</div>
+                    <h3 class="text-3xl mb-2">Connaught Place</h3>
+                    <p class="font-bold text-gray-700">The OG branch where the madness started. Always packed, always loud!</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-[#4A90E2] p-6 rounded-3xl cartoon-border cartoon-shadow-hover text-white">
+                    <div class="bg-white border-2 border-black h-48 rounded-2xl mb-4 flex items-center justify-center text-6xl">🛍️</div>
+                    <h3 class="text-3xl mb-2">South Ex</h3>
+                    <p class="font-bold">Fueling shopping sprees with extra spicy garlic chutney.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-[#39FF14] p-6 rounded-3xl cartoon-border cartoon-shadow-hover">
+                    <div class="bg-white border-2 border-black h-48 rounded-2xl mb-4 flex items-center justify-center text-6xl">🚇</div>
+                    <h3 class="text-3xl mb-2">Rohini</h3>
+                    <p class="font-bold text-gray-800">North Delhi's favorite hangout spot. Pure desi vibes.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-[#FF2A2A] p-6 rounded-3xl cartoon-border cartoon-shadow-hover text-white">
+                    <div class="bg-white border-2 border-black h-48 rounded-2xl mb-4 flex items-center justify-center text-6xl">🏫</div>
+                    <h3 class="text-3xl mb-2">North Campus</h3>
+                    <p class="font-bold">Student budget-friendly, maximum flavor guaranteed.</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="bg-[#FF99CC] p-6 rounded-3xl cartoon-border cartoon-shadow-hover">
+                    <div class="bg-white border-2 border-black h-48 rounded-2xl mb-4 flex items-center justify-center text-6xl">🏙️</div>
+                    <h3 class="text-3xl mb-2">Gurugram</h3>
+                    <p class="font-bold text-gray-800">Corporate breakers love our quick bites!</p>
+                </div>
+                 <!-- Card 6 (CTA) -->
+                 <div class="bg-white p-6 rounded-3xl cartoon-border cartoon-shadow flex flex-col items-center justify-center text-center border-dashed border-4">
+                    <h3 class="text-4xl mb-4 text-[#FF5A00]">YOUR CITY NEXT?</h3>
+                    <a href="#contact" class="bg-black text-white px-6 py-3 rounded-xl comic-font text-2xl hover:scale-110 transition-transform">Claim Area</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats" class="py-20 bg-[#FFD500] border-y-4 border-black">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <div class="bg-white p-8 rounded-3xl cartoon-border cartoon-shadow transform -rotate-3">
+                    <div class="text-6xl md:text-7xl comic-font text-[#FF2A2A] mb-2 counter" data-target="1500000">0</div>
+                    <div class="text-2xl font-bold uppercase">Vada Pavs Sold +</div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl cartoon-border cartoon-shadow transform rotate-2">
+                    <div class="text-6xl md:text-7xl comic-font text-[#4A90E2] mb-2 counter" data-target="15">0</div>
+                    <div class="text-2xl font-bold uppercase">Active Branches</div>
+                </div>
+                <div class="bg-white p-8 rounded-3xl cartoon-border cartoon-shadow transform -rotate-1">
+                    <div class="text-6xl md:text-7xl comic-font text-[#39FF14] mb-2 counter" data-target="100">0</div>
+                    <div class="text-2xl font-bold uppercase">% ROI for Partners</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Franchise Enquiry CTA -->
+    <section id="contact" class="py-24 bg-[#FFF8E7] relative">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="bg-[#FF5A00] p-8 md:p-12 rounded-3xl cartoon-border cartoon-shadow-lg relative overflow-hidden">
+                <!-- decorative element -->
+                <div class="absolute -right-10 -top-10 text-9xl opacity-20 rotate-45">💰</div>
+                
+                <div class="relative z-10 text-center mb-10">
+                    <h2 class="text-5xl md:text-6xl text-white mb-4" style="text-shadow: 3px 3px 0px #000;">JOIN THE CARTEL!</h2>
+                    <p class="text-2xl font-bold text-white">Highly profitable. Crazy brand value. Low setup cost.</p>
+                </div>
+
+                <form id="franchiseForm" class="bg-white p-6 md:p-8 rounded-2xl cartoon-border cartoon-shadow space-y-6 relative z-10">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="font-bold text-lg ml-2">Super Name*</label>
+                            <input id="f_name" type="text" required class="w-full p-4 rounded-xl text-lg font-bold" placeholder="Bruce Wayne">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="font-bold text-lg ml-2">Phone Number*</label>
+                            <input id="f_phone" type="tel" required class="w-full p-4 rounded-xl text-lg font-bold" placeholder="+91 XXXXX XXXXX">
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="font-bold text-lg ml-2">City for Franchise*</label>
+                        <input id="f_city" type="text" required class="w-full p-4 rounded-xl text-lg font-bold" placeholder="E.g., Noida, Delhi, Faridabad">
+                    </div>
+                    <div class="space-y-2">
+                        <label class="font-bold text-lg ml-2">Why do you want to join us?</label>
+                        <textarea id="f_reason" rows="3" class="w-full p-4 rounded-xl text-lg font-bold" placeholder="Because Vada Pav is life..."></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-[#39FF14] text-3xl comic-font py-4 rounded-xl cartoon-border btn-press hover:bg-green-400 flex justify-center items-center gap-3">
+                        SEND VIA WHATSAPP <i data-lucide="message-circle" class="w-8 h-8 fill-black"></i>
+                    </button>
+                </form>
+
+                <!-- Success Message (Optional Fallback view) -->
+                <div id="successMessage" class="hidden absolute inset-0 bg-white z-20 flex flex-col items-center justify-center p-8 text-center">
+                    <div class="text-8xl mb-4">🚀</div>
+                    <h3 class="text-5xl comic-font text-green-500 mb-4">WHATSAPP OPENED!</h3>
+                    <p class="text-2xl font-bold">Hit send on your WhatsApp to complete your enquiry. We'll reply fast!</p>
+                    <button id="closeSuccess" class="mt-8 bg-black text-white px-8 py-3 rounded-xl cartoon-border btn-press font-bold text-xl">Awesome</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12 border-t-8 border-[#FFD500]">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left">
+            <div>
+                <div class="text-4xl comic-font text-[#FFD500] tracking-wider mb-2">🍔 Bole To Vadapav</div>
+                <p class="font-bold text-gray-400">Delhi's premium street-food cartel.</p>
+            </div>
+            
+            <div class="flex flex-col gap-4 font-bold text-xl items-center md:items-end">
+                <a href="tel:+919723301069" class="flex items-center gap-3 hover:text-[#39FF14] transition-colors bg-white/10 px-6 py-3 rounded-full">
+                    <i data-lucide="phone" class="w-6 h-6"></i> +91 97233 01069
+                </a>
+                <a href="https://instagram.com/boletovadapav" target="_blank" class="flex items-center gap-3 hover:text-pink-500 transition-colors bg-white/10 px-6 py-3 rounded-full">
+                    <i data-lucide="instagram" class="w-6 h-6"></i> @boletovadapav
+                </a>
+            </div>
+        </div>
+        <div class="mt-12 text-center text-gray-600 font-bold border-t border-gray-800 pt-8">
+            &copy; 2026 Bole To Vadapav. All Rights Reserved. Stay Funky.
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const links = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Form Submission to WhatsApp
+        const form = document.getElementById('franchiseForm');
+        const successMsg = document.getElementById('successMessage');
+        const closeBtn = document.getElementById('closeSuccess');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('f_name').value;
+            const phone = document.getElementById('f_phone').value;
+            const city = document.getElementById('f_city').value;
+            const reason = document.getElementById('f_reason').value;
+
+            // Construct the WhatsApp Message
+            const message = `Hey Bole To Vadapav! 🍔\nI'm interested in starting a franchise.\n\n*Name:* ${name}\n*Phone:* ${phone}\n*City:* ${city}\n*Why:* ${reason ? reason : 'Vada pav is life!'}\n\nLet's talk! 🚀`;
+
+            // WhatsApp API URL (target phone number set here)
+            const targetPhone = "919723301069";
+            const whatsappUrl = `https://wa.me/${targetPhone}?text=${encodeURIComponent(message)}`;
+
+            // Open WhatsApp in a new tab
+            window.open(whatsappUrl, '_blank');
+
+            // Show a visual confirmation on the website
+            successMsg.classList.remove('hidden');
+            form.reset();
+        });
+
+        closeBtn.addEventListener('click', () => {
+            successMsg.classList.add('hidden');
+        });
+
+        // Simple Intersection Observer for Number Counters
+        const counters = document.querySelectorAll('.counter');
+        let animated = false;
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const duration = 2000; // ms
+                const increment = target / (duration / 16); // 60fps
+                
+                let current = 0;
+                const updateCounter = () => {
+                    current += increment;
+                    if(current < target) {
+                        counter.innerText = Math.ceil(current).toLocaleString();
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.innerText = target.toLocaleString() + (target === 1500000 ? '+' : (target === 100 ? '%' : ''));
+                    }
+                };
+                updateCounter();
+            });
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting && !animated) {
+                animated = true;
+                animateCounters();
+            }
+        }, { threshold: 0.5 });
+
+        if(document.getElementById('stats')) {
+            observer.observe(document.getElementById('stats'));
+        }
+    </script>
+</body>
+</html>
+
+
