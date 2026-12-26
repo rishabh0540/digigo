@@ -604,12 +604,17 @@
       color: var(--sky);
       font-weight: 800;
     }
+    @media (max-width: 899px) {
+      .service-block--b .service-index { order: 1; }
+      .service-block--b .service-title { order: 2; }
+      .service-block--b .service-list { order: 3; }
+    }
     @media (min-width: 900px) {
-      .service-index { grid-column: 1 / 2; }
-      .service-block--a .service-title { grid-column: 2 / 7; }
-      .service-block--a .service-list { grid-column: 7 / 13; text-align: right; }
-      .service-block--b .service-list { grid-column: 2 / 8; }
-      .service-block--b .service-title { grid-column: 8 / 13; text-align: right; }
+      .service-index { grid-column: 1 / 2; order: 0; }
+      .service-block--a .service-title { grid-column: 2 / 7; order: 0; }
+      .service-block--a .service-list { grid-column: 7 / 13; text-align: right; order: 0; }
+      .service-block--b .service-list { grid-column: 2 / 8; order: 0; }
+      .service-block--b .service-title { grid-column: 8 / 13; text-align: right; order: 0; }
     }
 
     .process-words {
@@ -842,15 +847,17 @@
       display: block;
     }
     .mockup-viewport {
-      height: 280px;
+      width: 100%;
+      aspect-ratio: 16 / 9;
       overflow: hidden;
       position: relative;
+      background: var(--mist);
     }
     .mockup-screenshot {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: top;
+      object-position: top center;
       display: block;
     }
     .mockup-viewport--collateral {
@@ -869,6 +876,35 @@
       object-position: center;
       border-radius: 6px;
       display: block;
+    }
+    /* Mobile layout for Work > Collaterals: text left, image right */
+    @media (max-width: 767px) {
+      #collateral-grid {
+        gap: 1.25rem;
+      }
+      #collateral-grid .project-card {
+        flex-direction: row-reverse;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-bottom: 1.25rem;
+        border-bottom: 1px solid var(--hairline);
+      }
+      #collateral-grid .project-card:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      #collateral-grid .mockup-frame {
+        flex: 0 0 48%;
+        width: 48%;
+      }
+      #collateral-grid .mockup-viewport--collateral {
+        padding: 0.4rem;
+      }
+      #collateral-grid .project-meta {
+        flex: 1 1 52%;
+        min-width: 0;
+      }
     }
     /* Lightbox Popup */
     .lightbox {
@@ -1027,6 +1063,7 @@
     }
     .cta-band .eyebrow::before {
       background: var(--sky);
+      display: none;
     }
     .cta-band .h-section {
       color: var(--white);
@@ -1207,7 +1244,6 @@
         -webkit-overflow-scrolling: touch;
       }
       .filter-btn { white-space: nowrap; flex-shrink: 0; }
-      .mockup-viewport { height: 230px; }
       .project-meta { flex-direction: column; gap: 0.65rem; }
       .cta-actions { flex-direction: column; }
       .floating-cta {
@@ -1423,7 +1459,7 @@
               <p class="stat-label">Businesses without a website lose trust immediately &ndash; customers check online first and move on to competitors they can verify.</p>
             </div>
             <div class="stat-item stat-item--why">
-              <span class="stat-stage">02 · Why go digital</span>
+              <span class="stat-stage">02 · After going digital</span>
               <div class="stat-num">81<span>%</span></div>
               <p class="stat-label">of customers research a business online before visiting, calling, or booking. A clear site makes you the easy choice.</p>
             </div>
@@ -1530,7 +1566,7 @@
 
           <div id="work-panel-collateral" class="work-panel" role="tabpanel">
             <p class="work-note">
-              Some collateral samples shown are curated reference designs used strictly to illustrate layout styles and print quality.
+              Some collateral samples shown are curated reference designs used strictly to illustrate layout styles.
             </p>
             <div id="collateral-grid" class="work-grid"></div>
           </div>
@@ -1614,25 +1650,11 @@
         image: "assets/sites/cocopots-cafe.png"
       },
       {
-        title: "Bole To Vadapao",
-        category: "Food & Hospitality",
-        line: "Street food franchise & enquiry",
-        url: "concepts/bole-to-vadapao/",
-        image: "assets/sites/bole-to-vadapao.png"
-      },
-      {
-        title: "Dental Divine Art",
-        category: "Bookings",
-        line: "Simple clinic site with appointments booking",
-        url: "concepts/dental-divine-art/",
-        image: "assets/sites/dental-divine-art.png"
-      },
-      {
-        title: "Q3 Gym",
+        title: "Infinite Taekwondo Academy",
         category: "Lead Generation",
-        line: "Dark theme lead-generation site",
-        url: "concepts/q3-gym/",
-        image: "assets/sites/q3-gym.png"
+        line: "Class schedules & trial enquiries",
+        url: "concepts/infinite-taekwondo-academy/",
+        image: "assets/sites/infinite-taekwondo-academy.png"
       },
       {
         title: "Verdant Interiors",
@@ -1642,6 +1664,13 @@
         image: "assets/sites/verdant-interiors.png"
       },
       {
+        title: "Q3 Gym",
+        category: "Lead Generation",
+        line: "Dark theme lead-generation site",
+        url: "concepts/q3-gym/",
+        image: "assets/sites/q3-gym.png"
+      },
+      {
         title: "Real Estate Broker",
         category: "Lead Generation",
         line: "Property listings & enquiry generation",
@@ -1649,18 +1678,41 @@
         image: "assets/sites/real-estate-broker.png"
       },
       {
-        title: "Infinite Taekwondo Academy",
-        category: "Lead Generation",
-        line: "Class schedules & trial enquiries",
-        url: "concepts/infinite-taekwondo-academy/",
-        image: "assets/sites/infinite-taekwondo-academy.png"
+        title: "Dental Divine Art",
+        category: "Bookings",
+        line: "Simple clinic site with appointments booking",
+        url: "concepts/dental-divine-art/",
+        image: "assets/sites/dental-divine-art.png"
+      },
+      {
+        title: "Bole To Vadapao",
+        category: "Food & Hospitality",
+        line: "Street food franchise & enquiry",
+        url: "concepts/bole-to-vadapao/",
+        image: "assets/sites/bole-to-vadapao.png"
       }
     ];
 
     const COLLATERAL = [
       {
-        title: "Menu Design",
+        title: "QR Table Stand",
+        category: "Reference",
+        line: "Acrylic table tent for instant menus",
+        url: "",
+        image: "assets/collaterals/table%20stand.jpg",
+        theme: { bg: "#FFFFFF", fg: "#0A2A5E", accent: "#8FD3FF", card: "#F4F8FD" }
+      },
+      {
+        title: "Tap for Wi-Fi Stand",
         category: "Collateral",
+        line: "Clean NFC & QR tabletop stand",
+        url: "",
+        image: "assets/collaterals/tap.png",
+        theme: { bg: "#F4F8FD", fg: "#0A2A5E", accent: "#8FD3FF", card: "#E6EFFA" }
+      },
+      {
+        title: "Menu Design",
+        category: "Reference",
         line: "Riwaayat editorial dine-in menu",
         url: "",
         image: "assets/collaterals/menu.jpg",
@@ -1689,22 +1741,6 @@
         url: "",
         image: "assets/collaterals/flyer-ref.jpg",
         theme: { bg: "#F7F5F2", fg: "#26231F", accent: "#9B836B", card: "#EAE4DC" }
-      },
-      {
-        title: "QR Table Stand",
-        category: "Collateral",
-        line: "Acrylic table tent for instant menus",
-        url: "",
-        image: "assets/collaterals/table%20stand.jpg",
-        theme: { bg: "#FFFFFF", fg: "#0A2A5E", accent: "#8FD3FF", card: "#F4F8FD" }
-      },
-      {
-        title: "Tap for Wi-Fi Stand",
-        category: "Collateral",
-        line: "Clean NFC & QR tabletop stand",
-        url: "",
-        image: "assets/collaterals/tap.png",
-        theme: { bg: "#F4F8FD", fg: "#0A2A5E", accent: "#8FD3FF", card: "#E6EFFA" }
       }
     ];
 
@@ -1743,8 +1779,9 @@
         : "";
       const barHTML = isCollateral ? "" : `<div class="mockup-bar" aria-hidden="true"><i></i><i></i><i></i></div>`;
       const vpClass = isCollateral ? "mockup-viewport mockup-viewport--collateral" : "mockup-viewport";
+      const frameLabel = isCollateral ? `Preview ${project.title} layout` : `Open ${project.title} site`;
       article.innerHTML = `
-        <div class="mockup-frame" tabindex="0" role="button" aria-label="Preview ${project.title} layout">
+        <div class="mockup-frame" tabindex="0" role="button" aria-label="${frameLabel}">
           ${barHTML}
           <div class="${vpClass}">${buildMockupHTML(project, isCollateral)}</div>
         </div>
@@ -1761,8 +1798,8 @@
       const onActivate = () => {
         if (isCollateral && project.image) {
           openLightbox(project.image, project.title);
-        } else {
-          frame.classList.toggle("is-scrolled");
+        } else if (project.url) {
+          window.open(project.url, "_blank", "noopener,noreferrer");
         }
       };
       frame.addEventListener("click", onActivate);
@@ -1841,7 +1878,7 @@
       const stages = document.querySelectorAll(".artifact");
       const dots = document.querySelectorAll(".stage-dot");
       const label = document.getElementById("stage-label");
-      const names = ["01 · Website", "02 · Menu", "03 · QR Tabletop"];
+      const names = ["01 · Websites", "02 · Menus & Brochures", "03 · QR Tabletops"];
       let idx = 0;
       if (!stages.length) return;
       setInterval(() => {
