@@ -111,6 +111,12 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    /* Allow smooth vertical page scrolling even when swiping over horizontal carousels */
+    .mobile-carousel {
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      touch-action: pan-x pan-y;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-butter selection:text-forest">
@@ -217,6 +223,7 @@
       <!-- Left Copy -->
       <div class="lg:col-span-7 space-y-6 text-center lg:text-left reveal visible">
         <div class="inline-flex items-center gap-2 bg-cream border-2 border-forest rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold text-leaf">
+          <span class="w-2.5 h-2.5 rounded-full bg-leaf inline-block"></span>
           <span>100% Pure Vegetarian • By Gatih Foods</span>
         </div>
 
@@ -316,10 +323,10 @@
         </p>
       </div>
 
-      <div class="flex overflow-x-auto snap-x snap-mandatory gap-5 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 lg:gap-7 no-scrollbar">
+      <div class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 lg:gap-7 no-scrollbar mobile-carousel">
         <!-- Product 1: A2 Cow Ghee -->
-        <article class="pop-card bg-white rounded-3xl p-5 flex flex-col shrink-0 w-[82%] max-w-[300px] sm:w-auto sm:max-w-none snap-center reveal">
-          <div class="bg-sage rounded-2xl border-2 border-forest p-4 aspect-square flex items-center justify-center mb-4">
+        <article class="pop-card bg-white rounded-3xl p-4 sm:p-5 flex flex-col shrink-0 w-[78vw] max-w-[290px] sm:w-auto sm:max-w-none snap-center overflow-hidden reveal">
+          <div class="w-full bg-sage rounded-2xl border-2 border-forest p-3 sm:p-4 aspect-[4/5] sm:aspect-square flex items-center justify-center mb-4 overflow-hidden">
             <img
               src="../../assets/sites/mugdh/a2-cow-ghee.png"
               alt="Mugdh A2 Cow Ghee"
@@ -341,8 +348,8 @@
         </article>
 
         <!-- Product 2: Mugdh Classic Ghee -->
-        <article class="pop-card bg-white rounded-3xl p-5 flex flex-col shrink-0 w-[82%] max-w-[300px] sm:w-auto sm:max-w-none snap-center reveal">
-          <div class="bg-butter/40 rounded-2xl border-2 border-forest p-4 aspect-square flex items-center justify-center mb-4">
+        <article class="pop-card bg-white rounded-3xl p-4 sm:p-5 flex flex-col shrink-0 w-[78vw] max-w-[290px] sm:w-auto sm:max-w-none snap-center overflow-hidden reveal">
+          <div class="w-full bg-butter/40 rounded-2xl border-2 border-forest p-3 sm:p-4 aspect-[4/5] sm:aspect-square flex items-center justify-center mb-4 overflow-hidden">
             <img
               src="../../assets/sites/mugdh/mugdhGhee.png"
               alt="Mugdh Classic Desi Ghee"
@@ -364,8 +371,8 @@
         </article>
 
         <!-- Product 3: Mugdh Saffron Ghee -->
-        <article class="pop-card bg-white rounded-3xl p-5 flex flex-col shrink-0 w-[82%] max-w-[300px] sm:w-auto sm:max-w-none snap-center reveal">
-          <div class="bg-blush rounded-2xl border-2 border-forest p-4 aspect-square flex items-center justify-center mb-4">
+        <article class="pop-card bg-white rounded-3xl p-4 sm:p-5 flex flex-col shrink-0 w-[78vw] max-w-[290px] sm:w-auto sm:max-w-none snap-center overflow-hidden reveal">
+          <div class="w-full bg-blush rounded-2xl border-2 border-forest p-3 sm:p-4 aspect-[4/5] sm:aspect-square flex items-center justify-center mb-4 overflow-hidden">
             <img
               src="../../assets/sites/mugdh/mugdhSaffron.png"
               alt="Mugdh Saffron Ghee"
@@ -387,8 +394,8 @@
         </article>
 
         <!-- Product 4: Mugdh Farm Paneer -->
-        <article class="pop-card bg-white rounded-3xl p-5 flex flex-col shrink-0 w-[82%] max-w-[300px] sm:w-auto sm:max-w-none snap-center reveal">
-          <div class="bg-mint rounded-2xl border-2 border-forest p-4 aspect-square flex items-center justify-center mb-4">
+        <article class="pop-card bg-white rounded-3xl p-4 sm:p-5 flex flex-col shrink-0 w-[78vw] max-w-[290px] sm:w-auto sm:max-w-none snap-center overflow-hidden reveal">
+          <div class="w-full bg-mint rounded-2xl border-2 border-forest p-3 sm:p-4 aspect-[4/5] sm:aspect-square flex items-center justify-center mb-4 overflow-hidden">
             <img
               src="../../assets/sites/mugdh/mugdh-farm-paneer.png"
               alt="Mugdh Farm Paneer"
@@ -533,15 +540,15 @@
         </a>
       </div>
 
-      <div class="flex overflow-x-auto snap-x snap-mandatory gap-5 pb-4 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-3 md:gap-6 no-scrollbar">
+      <div class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-3 md:gap-6 no-scrollbar mobile-carousel">
         <!-- Insta 1 -->
-        <div class="pop-card bg-white rounded-3xl overflow-hidden shrink-0 w-[82%] max-w-[320px] md:w-auto md:max-w-none snap-center reveal">
-          <div class="aspect-[4/5] bg-sage overflow-hidden border-b-2 border-forest">
+        <div class="pop-card bg-white rounded-3xl overflow-hidden shrink-0 w-[78vw] max-w-[300px] md:w-auto md:max-w-none snap-center reveal">
+          <div class="w-full aspect-square bg-sage overflow-hidden border-b-2 border-forest">
             <img
               src="../../assets/sites/mugdh/insta01.jpg"
               alt="Mugdh Instagram post 1"
-              class="w-full h-full object-cover hover:scale-105 transition duration-500"
-              onerror="this.src='https://placehold.co/400x500/E4F1E0/1E4620?text=Mugdh+Reel+1'"
+              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500"
+              onerror="this.src='https://placehold.co/400x400/E4F1E0/1E4620?text=Mugdh+Reel+1'"
             />
           </div>
           <div class="p-4 flex items-center justify-between">
@@ -551,13 +558,13 @@
         </div>
 
         <!-- Insta 2 -->
-        <div class="pop-card bg-white rounded-3xl overflow-hidden shrink-0 w-[82%] max-w-[320px] md:w-auto md:max-w-none snap-center reveal">
-          <div class="aspect-[4/5] bg-butter/40 overflow-hidden border-b-2 border-forest">
+        <div class="pop-card bg-white rounded-3xl overflow-hidden shrink-0 w-[78vw] max-w-[300px] md:w-auto md:max-w-none snap-center reveal">
+          <div class="w-full aspect-square bg-butter/40 overflow-hidden border-b-2 border-forest">
             <img
               src="../../assets/sites/mugdh/insta02.jpg"
               alt="Mugdh Instagram post 2"
-              class="w-full h-full object-cover hover:scale-105 transition duration-500"
-              onerror="this.src='https://placehold.co/400x500/F6E394/1E4620?text=Mugdh+Reel+2'"
+              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500"
+              onerror="this.src='https://placehold.co/400x400/F6E394/1E4620?text=Mugdh+Reel+2'"
             />
           </div>
           <div class="p-4 flex items-center justify-between">
@@ -567,13 +574,13 @@
         </div>
 
         <!-- Insta 3 -->
-        <div class="pop-card bg-white rounded-3xl overflow-hidden shrink-0 w-[82%] max-w-[320px] md:w-auto md:max-w-none snap-center reveal">
-          <div class="aspect-[4/5] bg-mint overflow-hidden border-b-2 border-forest">
+        <div class="pop-card bg-white rounded-3xl overflow-hidden shrink-0 w-[78vw] max-w-[300px] md:w-auto md:max-w-none snap-center reveal">
+          <div class="w-full aspect-square bg-mint overflow-hidden border-b-2 border-forest">
             <img
               src="../../assets/sites/mugdh/insta03.jpg"
               alt="Mugdh Instagram post 3"
-              class="w-full h-full object-cover hover:scale-105 transition duration-500"
-              onerror="this.src='https://placehold.co/400x500/CBE3C4/1E4620?text=Mugdh+Reel+3'"
+              class="w-full h-full object-cover object-center hover:scale-105 transition duration-500"
+              onerror="this.src='https://placehold.co/400x400/CBE3C4/1E4620?text=Mugdh+Reel+3'"
             />
           </div>
           <div class="p-4 flex items-center justify-between">
