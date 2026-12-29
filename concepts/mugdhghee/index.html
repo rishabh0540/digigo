@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Non-indexable as requested -->
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>mugdh by Gatih Foods — Pure Desi Ghee & Farm Dairy</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fredoka (playful bold display like the reference) + Plus Jakarta Sans (clean body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8EE',
+            sage: '#E4F1E0',
+            mint: '#CBE3C4',
+            leaf: '#2E6F40',
+            forest: '#1E4620',
+            butter: '#F6E394',
+            ghee: '#E8B84B',
+            earth: '#3A2618',
+            blush: '#FCE4EC',
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            body: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #FAF8EE;
+      color: #1E4620;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    /* Bold retro-pastel shadow style inspired by the reference PDF */
+    .pop-card {
+      border: 2.5px solid #1E4620;
+      box-shadow: 6px 6px 0px #1E4620;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pop-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0px #1E4620;
+    }
+    .pop-btn {
+      border: 2.5px solid #1E4620;
+      box-shadow: 4px 4px 0px #1E4620;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .pop-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0px #1E4620;
+    }
+    .pop-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #1E4620;
+    }
+    /* Smooth marquee ribbon */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 24s linear infinite;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+    /* Gentle floating animation for cute vectors */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+    .float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Hide scrollbar for clean mobile carousels */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-butter selection:text-forest">
+
+  <!-- Top Announcement Strip -->
+  <div class="bg-forest text-cream text-xs sm:text-sm font-semibold py-2.5 overflow-hidden border-b-2 border-forest">
+    <div class="animate-marquee gap-10 whitespace-nowrap">
+      <span>100% VEGETARIAN & NATURAL</span>
+      <span>•</span>
+      <span>FRESH FROM INDIAN FARMS</span>
+      <span>•</span>
+      <span>SLOW-COOKED PURE GHEE</span>
+      <span>•</span>
+      <span>BULK B2B ORDERS WELCOME</span>
+      <span>•</span>
+      <span>100% VEGETARIAN & NATURAL</span>
+      <span>•</span>
+      <span>FRESH FROM INDIAN FARMS</span>
+      <span>•</span>
+      <span>SLOW-COOKED PURE GHEE</span>
+      <span>•</span>
+      <span>BULK B2B ORDERS WELCOME</span>
+      <span>•</span>
+    </div>
+  </div>
+
+  <!-- Navigation Bar -->
+  <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b-2 border-forest">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo (only mugdh logo) -->
+      <a href="#home" class="flex items-center shrink-0">
+        <img
+          src="../../assets/sites/mugdh/mugdh-logo.png"
+          alt="mugdh logo"
+          class="h-11 sm:h-12 w-auto object-contain"
+          onerror="this.outerHTML='<span class=\'font-display text-3xl font-bold tracking-tight text-forest\'>mugdh</span>'"
+        />
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-7 font-semibold text-sm text-forest">
+        <a href="#products" class="hover:text-leaf transition">Products</a>
+        <a href="#story" class="hover:text-leaf transition">Our Story</a>
+        <a href="#instagram" class="hover:text-leaf transition">Instagram</a>
+        <a href="#b2b" class="hover:text-leaf transition">Bulk B2B</a>
+        <a href="#plant" class="hover:text-leaf transition">Our Plant</a>
+        <a href="#location" class="hover:text-leaf transition">Location</a>
+      </nav>
+
+      <!-- Action Button -->
+      <div class="flex items-center gap-3">
+        <a
+          href="#contact"
+          class="pop-btn bg-butter text-forest font-display font-semibold text-sm px-4 sm:px-5 py-2.5 rounded-full inline-flex items-center gap-2"
+        >
+          <span>WhatsApp Us</span>
+        </a>
+        <button
+          id="menuBtn"
+          aria-label="Open menu"
+          class="md:hidden pop-btn bg-sage p-2.5 rounded-xl text-forest"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-sage border-t-2 border-forest px-6 py-4 space-y-3 font-semibold text-forest">
+      <a href="#products" class="block py-1">Products</a>
+      <a href="#story" class="block py-1">Our Story</a>
+      <a href="#instagram" class="block py-1">Instagram</a>
+      <a href="#b2b" class="block py-1">Bulk B2B</a>
+      <a href="#plant" class="block py-1">Our Plant</a>
+      <a href="#location" class="block py-1">Location</a>
+      <a href="#contact" class="block py-1 text-leaf">WhatsApp Enquiry</a>
+    </div>
+  </header>
+
+  <!-- Concept Website Notice Bar -->
+  <div class="bg-butter/90 border-b-2 border-forest px-4 py-2 text-center text-xs sm:text-sm font-semibold text-forest">
+    <span>
+      This is a concept website designed and developed by
+      <a
+        href="https://digigo.saarrthi.co.in"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline font-bold hover:text-leaf"
+      >digigo</a>.
+    </span>
+    <button
+      type="button"
+      class="open-notice-modal ml-2 inline-flex items-center px-2.5 py-0.5 rounded-full bg-cream border border-forest text-xs font-bold hover:bg-forest hover:text-cream transition cursor-pointer"
+    >
+      View more
+    </button>
+  </div>
+
+  <!-- SECTION 1: LANDING PAGE / HERO -->
+  <section id="home" class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 bg-sage border-b-2 border-forest overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+      <!-- Left Copy -->
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left reveal visible">
+        <div class="inline-flex items-center gap-2 bg-cream border-2 border-forest rounded-full px-4 py-1.5 text-xs sm:text-sm font-bold text-leaf">
+          <span class="w-2.5 h-2.5 rounded-full bg-leaf inline-block"></span>
+          <span>100% Pure Vegetarian • By Gatih Foods</span>
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-[4.2rem] font-bold leading-[1.06] text-forest tracking-tight">
+          Pure Farm Ghee.<br />
+          <span class="text-leaf">Simple &amp; Honest.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-earth/90 max-w-xl mx-auto lg:mx-0 font-medium leading-relaxed">
+          Welcome to <strong>mugdh</strong>. We make fresh, grainy, and aromatic ghee and farm paneer from happy cows. No added chemicals. Just pure goodness for your home kitchen or food business.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+          <a
+            href="#products"
+            class="pop-btn bg-forest text-cream font-display font-semibold text-base px-7 py-3.5 rounded-full"
+          >
+            See Our Products
+          </a>
+          <a
+            href="#b2b"
+            class="pop-btn bg-butter text-forest font-display font-semibold text-base px-7 py-3.5 rounded-full"
+          >
+            Bulk B2B Supply
+          </a>
+        </div>
+
+        <!-- Quick Badges like Reference PDF -->
+        <div class="flex flex-wrap justify-center lg:justify-start gap-3 pt-4 text-xs sm:text-sm font-bold text-forest">
+          <span class="bg-cream border-2 border-forest px-3.5 py-1.5 rounded-xl">No Added Colors</span>
+          <span class="bg-cream border-2 border-forest px-3.5 py-1.5 rounded-xl">Zero Preservatives</span>
+          <span class="bg-cream border-2 border-forest px-3.5 py-1.5 rounded-xl">Lab Tested Daily</span>
+        </div>
+      </div>
+
+      <!-- Right Visual Card -->
+      <div class="lg:col-span-5 relative flex justify-center reveal visible">
+        <div class="pop-card bg-cream rounded-[2rem] p-6 sm:p-8 w-full max-w-md relative">
+          <!-- Cute floating cow badge -->
+          <div class="absolute -top-8 -right-4 sm:-right-7 w-24 h-24 bg-butter border-2 border-forest rounded-full p-2 flex items-center justify-center shadow-md float-slow">
+            <svg viewBox="0 0 100 100" class="w-full h-full" aria-label="Cute Cow Illustration">
+              <path d="M22 30 C16 14, 30 12, 34 26" fill="#E6CFA8" stroke="#3A2618" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M78 30 C84 14, 70 12, 66 26" fill="#E6CFA8" stroke="#3A2618" stroke-width="3.5" stroke-linecap="round"/>
+              <ellipse cx="17" cy="48" rx="11" ry="7" transform="rotate(-15 17 48)" fill="#FFFDF9" stroke="#3A2618" stroke-width="3.5"/>
+              <ellipse cx="83" cy="48" rx="11" ry="7" transform="rotate(15 83 48)" fill="#FFFDF9" stroke="#3A2618" stroke-width="3.5"/>
+              <ellipse cx="17" cy="49" rx="6" ry="3.5" transform="rotate(-15 17 49)" fill="#F7C5CC"/>
+              <ellipse cx="83" cy="49" rx="6" ry="3.5" transform="rotate(15 83 49)" fill="#F7C5CC"/>
+              <rect x="20" y="25" width="60" height="58" rx="28" fill="#FFFDF9" stroke="#3A2618" stroke-width="3.5"/>
+              <path d="M32 28 C44 16, 62 18, 68 35 C56 32, 46 42, 38 38 Z" fill="#6E4730"/>
+              <circle cx="38" cy="52" r="6" fill="#3A2618"/>
+              <circle cx="62" cy="52" r="6" fill="#3A2618"/>
+              <circle cx="36" cy="50" r="2" fill="#FFFFFF"/>
+              <circle cx="60" cy="50" r="2" fill="#FFFFFF"/>
+              <ellipse cx="29" cy="63" rx="5.5" ry="3.2" fill="#F9B8C2"/>
+              <ellipse cx="71" cy="63" rx="5.5" ry="3.2" fill="#F9B8C2"/>
+              <ellipse cx="50" cy="69" rx="20" ry="13" fill="#FAD9DE" stroke="#3A2618" stroke-width="3"/>
+              <circle cx="42" cy="68" r="2.2" fill="#3A2618"/>
+              <path d="M47 72 Q53 77 59 71" fill="none" stroke="#3A2618" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="bg-mint rounded-2xl border-2 border-forest p-4 flex items-center justify-center aspect-square overflow-hidden">
+            <img
+              src="../../assets/sites/mugdh/a2-cow-ghee.png"
+              alt="Mugdh A2 Cow Ghee"
+              class="w-full h-full object-contain hover:scale-105 transition duration-300"
+              onerror="this.src='https://placehold.co/480x480/E4F1E0/1E4620?text=Mugdh+A2+Cow+Ghee'"
+            />
+          </div>
+
+          <div class="mt-5 flex items-center justify-between gap-3">
+            <div>
+              <p class="font-display text-2xl font-bold text-forest">mugdh A2 Cow Ghee</p>
+              <p class="text-sm font-medium text-earth/80">Rich aroma. Golden grain.</p>
+            </div>
+            <span class="bg-butter border-2 border-forest rounded-full px-3.5 py-1 text-xs font-bold whitespace-nowrap">
+              BESTSELLER
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: PRODUCT OFFERINGS -->
+  <section id="products" class="py-16 sm:py-24 bg-cream border-b-2 border-forest">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="inline-block bg-mint border-2 border-forest rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider text-forest mb-3">
+          Our Offerings
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-forest">
+          Fresh Dairy Made With Care
+        </h2>
+        <p class="mt-3 text-earth/80 font-medium text-base sm:text-lg">
+          Pick from our pure ghee jars or soft farm paneer. Every batch is clean, vegetarian, and full of taste.
+        </p>
+      </div>
+
+      <div class="flex overflow-x-auto snap-x snap-mandatory gap-5 pb-4 -mx-4 px-4 sm:mx-0 sm:px-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 lg:gap-7 no-scrollbar">
+        <!-- Product 1: A2 Cow Ghee -->
+        <article class="pop-card bg-white rounded-3xl p-5 flex flex-col shrink-0 w-[82%] max-w-[300px] sm:w-auto sm:max-w-none snap-center reveal">
+          <div class="bg-sage rounded-2xl border-2 border-forest p-4 aspect-square flex items-center justify-center mb-4">
+            <img
+              src="../../assets/sites/mugdh/a2-cow-ghee.png"
+              alt="Mugdh A2 Cow Ghee"
+              class="w-full h-full object-contain"
+              onerror="this.src='https://placehold.co/360x360/E4F1E0/1E4620?text=A2+Cow+Ghee'"
+            />
+          </div>
+          <span class="text-xs font-bold text-leaf uppercase tracking-wide">Pure A2 Milk</span>
+          <h3 class="font-display text-xl font-bold text-forest mt-1">A2 Cow Ghee</h3>
+          <p class="text-sm text-earth/80 mt-2 mb-5 flex-1">
+            Golden, light, and easy to digest. Made from fresh milk of healthy Indian cows.
+          </p>
+          <a
+            href="#contact"
+            class="pop-btn w-full text-center bg-butter text-forest font-display font-semibold text-sm py-2.5 rounded-full"
+          >
+            Order on WhatsApp
+          </a>
+        </article>
+
+        <!-- Product 2: Mugdh Classic Ghee -->
+        <article class="pop-card bg-white rounded-3xl p-5 flex flex-col shrink-0 w-[82%] max-w-[300px] sm:w-auto sm:max-w-none snap-center reveal">
+          <div class="bg-butter/40 rounded-2xl border-2 border-forest p-4 aspect-square flex items-center justify-center mb-4">
+            <img
+              src="../../assets/sites/mugdh/mugdhGhee.png"
+              alt="Mugdh Classic Desi Ghee"
+              class="w-full h-full object-contain"
+              onerror="this.src='https://placehold.co/360x360/F6E394/1E4620?text=Classic+Ghee'"
+            />
+          </div>
+          <span class="text-xs font-bold text-leaf uppercase tracking-wide">Everyday Cooking</span>
+          <h3 class="font-display text-xl font-bold text-forest mt-1">Classic Desi Ghee</h3>
+          <p class="text-sm text-earth/80 mt-2 mb-5 flex-1">
+            Rich taste and grainy texture. Great for hot rotis, dal, rice, and Indian sweets.
+          </p>
+          <a
+            href="#contact"
+            class="pop-btn w-full text-center bg-butter text-forest font-display font-semibold text-sm py-2.5 rounded-full"
+          >
+            Order on WhatsApp
+          </a>
+        </article>
+
+        <!-- Product 3: Mugdh Saffron Ghee -->
+        <article class="pop-card bg-white rounded-3xl p-5 flex flex-col shrink-0 w-[82%] max-w-[300px] sm:w-auto sm:max-w-none snap-center reveal">
+          <div class="bg-blush rounded-2xl border-2 border-forest p-4 aspect-square flex items-center justify-center mb-4">
+            <img
+              src="../../assets/sites/mugdh/mugdhSaffron.png"
+              alt="Mugdh Saffron Ghee"
+              class="w-full h-full object-contain"
+              onerror="this.src='https://placehold.co/360x360/FCE4EC/1E4620?text=Saffron+Ghee'"
+            />
+          </div>
+          <span class="text-xs font-bold text-leaf uppercase tracking-wide">Festive Special</span>
+          <h3 class="font-display text-xl font-bold text-forest mt-1">Saffron Ghee</h3>
+          <p class="text-sm text-earth/80 mt-2 mb-5 flex-1">
+            Slow-blended with real saffron strands for a warm color and sweet royal aroma.
+          </p>
+          <a
+            href="#contact"
+            class="pop-btn w-full text-center bg-butter text-forest font-display font-semibold text-sm py-2.5 rounded-full"
+          >
+            Order on WhatsApp
+          </a>
+        </article>
+
+        <!-- Product 4: Mugdh Farm Paneer -->
+        <article class="pop-card bg-white rounded-3xl p-5 flex flex-col shrink-0 w-[82%] max-w-[300px] sm:w-auto sm:max-w-none snap-center reveal">
+          <div class="bg-mint rounded-2xl border-2 border-forest p-4 aspect-square flex items-center justify-center mb-4">
+            <img
+              src="../../assets/sites/mugdh/mugdh-farm-paneer.png"
+              alt="Mugdh Farm Paneer"
+              class="w-full h-full object-contain"
+              onerror="this.src='https://placehold.co/360x360/CBE3C4/1E4620?text=Farm+Paneer'"
+            />
+          </div>
+          <span class="text-xs font-bold text-leaf uppercase tracking-wide">Fresh &amp; Soft</span>
+          <h3 class="font-display text-xl font-bold text-forest mt-1">Farm Paneer</h3>
+          <p class="text-sm text-earth/80 mt-2 mb-5 flex-1">
+            Soft, creamy, and protein-rich paneer made from pure milk every single day.
+          </p>
+          <a
+            href="#contact"
+            class="pop-btn w-full text-center bg-butter text-forest font-display font-semibold text-sm py-2.5 rounded-full"
+          >
+            Order on WhatsApp
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: CUTE VECTOR LED STORY LINE -->
+  <section id="story" class="py-16 sm:py-24 bg-butter/40 border-b-2 border-forest">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="inline-block bg-cream border-2 border-forest rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider text-forest mb-3">
+          How We Make It
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-forest">
+          From Happy Farm to Your Spoon
+        </h2>
+        <p class="mt-3 text-earth/85 font-medium text-base sm:text-lg">
+          A simple 4-step journey to keep every jar pure and natural.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Step 1: Cute Cow Vector -->
+        <div class="pop-card bg-cream rounded-3xl p-6 text-center reveal">
+          <div class="w-24 h-24 mx-auto mb-4 bg-sage border-2 border-forest rounded-full p-3 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+              <path d="M22 30 C16 14, 30 12, 34 26" fill="#E6CFA8" stroke="#3A2618" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M78 30 C84 14, 70 12, 66 26" fill="#E6CFA8" stroke="#3A2618" stroke-width="3.5" stroke-linecap="round"/>
+              <rect x="20" y="25" width="60" height="58" rx="28" fill="#FFFDF9" stroke="#3A2618" stroke-width="3.5"/>
+              <path d="M32 28 C44 16, 62 18, 68 35 C56 32, 46 42, 38 38 Z" fill="#6E4730"/>
+              <circle cx="38" cy="52" r="5.5" fill="#3A2618"/>
+              <circle cx="62" cy="52" r="5.5" fill="#3A2618"/>
+              <ellipse cx="29" cy="63" rx="5.5" ry="3.2" fill="#F9B8C2"/>
+              <ellipse cx="71" cy="63" rx="5.5" ry="3.2" fill="#F9B8C2"/>
+              <ellipse cx="50" cy="69" rx="19" ry="12" fill="#FAD9DE" stroke="#3A2618" stroke-width="3"/>
+              <path d="M45 70 Q50 75 55 70" fill="none" stroke="#3A2618" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="font-display text-sm font-bold text-leaf">Step 1</span>
+          <h3 class="font-display text-xl font-bold text-forest mt-1 mb-2">Happy Cows</h3>
+          <p class="text-sm text-earth/80">
+            Our cows live in clean farms and eat fresh green grass every day.
+          </p>
+        </div>
+
+        <!-- Step 2: Cute Milk Can Vector -->
+        <div class="pop-card bg-cream rounded-3xl p-6 text-center reveal">
+          <div class="w-24 h-24 mx-auto mb-4 bg-mint border-2 border-forest rounded-full p-3 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+              <rect x="33" y="18" width="34" height="10" rx="5" fill="#E4F1E0" stroke="#3A2618" stroke-width="3.5"/>
+              <path d="M35 28 L25 46 L25 78 C25 83, 29 86, 34 86 L66 86 C71 86, 75 83, 75 78 L75 46 L65 28 Z" fill="#FFFDF9" stroke="#3A2618" stroke-width="3.5"/>
+              <circle cx="42" cy="59" r="4" fill="#3A2618"/>
+              <circle cx="58" cy="59" r="4" fill="#3A2618"/>
+              <path d="M44 68 Q50 74 56 68" fill="none" stroke="#3A2618" stroke-width="2.5" stroke-linecap="round"/>
+              <ellipse cx="34" cy="66" rx="4.5" ry="2.5" fill="#F9B8C2"/>
+              <ellipse cx="66" cy="66" rx="4.5" ry="2.5" fill="#F9B8C2"/>
+            </svg>
+          </div>
+          <span class="font-display text-sm font-bold text-leaf">Step 2</span>
+          <h3 class="font-display text-xl font-bold text-forest mt-1 mb-2">Fresh Milk</h3>
+          <p class="text-sm text-earth/80">
+            We collect pure morning milk and check it for quality in our clean lab.
+          </p>
+        </div>
+
+        <!-- Step 3: Cute Slow Simmer Pot Vector -->
+        <div class="pop-card bg-cream rounded-3xl p-6 text-center reveal">
+          <div class="w-24 h-24 mx-auto mb-4 bg-butter border-2 border-forest rounded-full p-3 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+              <path d="M40 24 Q36 16, 42 10" fill="none" stroke="#2E6F40" stroke-width="3" stroke-linecap="round"/>
+              <path d="M55 24 Q51 15, 57 9" fill="none" stroke="#2E6F40" stroke-width="3" stroke-linecap="round"/>
+              <rect x="18" y="42" width="64" height="36" rx="18" fill="#E8B84B" stroke="#3A2618" stroke-width="3.5"/>
+              <rect x="26" y="34" width="48" height="10" rx="5" fill="#F6E394" stroke="#3A2618" stroke-width="3.5"/>
+              <circle cx="40" cy="59" r="4" fill="#3A2618"/>
+              <circle cx="60" cy="59" r="4" fill="#3A2618"/>
+              <path d="M44 67 Q50 72 56 67" fill="none" stroke="#3A2618" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="font-display text-sm font-bold text-leaf">Step 3</span>
+          <h3 class="font-display text-xl font-bold text-forest mt-1 mb-2">Slow Cooking</h3>
+          <p class="text-sm text-earth/80">
+            The butter is slowly heated on low flame until it turns golden and grainy.
+          </p>
+        </div>
+
+        <!-- Step 4: Cute Sealed Jar Vector -->
+        <div class="pop-card bg-cream rounded-3xl p-6 text-center reveal">
+          <div class="w-24 h-24 mx-auto mb-4 bg-sage border-2 border-forest rounded-full p-3 flex items-center justify-center">
+            <svg viewBox="0 0 100 100" class="w-full h-full">
+              <rect x="30" y="18" width="40" height="13" rx="4" fill="#2E6F40" stroke="#3A2618" stroke-width="3.5"/>
+              <rect x="24" y="31" width="52" height="52" rx="14" fill="#F6E394" stroke="#3A2618" stroke-width="3.5"/>
+              <rect x="30" y="45" width="40" height="24" rx="6" fill="#FFFDF9" stroke="#3A2618" stroke-width="2.5"/>
+              <circle cx="42" cy="55" r="3.5" fill="#3A2618"/>
+              <circle cx="58" cy="55" r="3.5" fill="#3A2618"/>
+              <path d="M44 62 Q50 67 56 62" fill="none" stroke="#3A2618" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="font-display text-sm font-bold text-leaf">Step 4</span>
+          <h3 class="font-display text-xl font-bold text-forest mt-1 mb-2">Packed Clean</h3>
+          <p class="text-sm text-earth/80">
+            Fresh ghee is packed safely in jars and tins so the sweet smell stays inside.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: INSTAGRAM POST REFERENCES -->
+  <section id="instagram" class="py-16 sm:py-24 bg-cream border-b-2 border-forest">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <span class="inline-block bg-sage border-2 border-forest rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider text-forest mb-3">
+            On Instagram
+          </span>
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-forest">
+            Follow Our Daily Farm Life
+          </h2>
+        </div>
+        <a
+          href="#contact"
+          class="pop-btn bg-mint text-forest font-display font-semibold text-sm px-5 py-2.5 rounded-full self-start sm:self-auto"
+        >
+          @mugdhfoods
+        </a>
+      </div>
+
+      <div class="flex overflow-x-auto snap-x snap-mandatory gap-5 pb-4 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-3 md:gap-6 no-scrollbar">
+        <!-- Insta 1 -->
+        <div class="pop-card bg-white rounded-3xl overflow-hidden shrink-0 w-[82%] max-w-[320px] md:w-auto md:max-w-none snap-center reveal">
+          <div class="aspect-[4/5] bg-sage overflow-hidden border-b-2 border-forest">
+            <img
+              src="../../assets/sites/mugdh/insta01.jpg"
+              alt="Mugdh Instagram post 1"
+              class="w-full h-full object-cover hover:scale-105 transition duration-500"
+              onerror="this.src='https://placehold.co/400x500/E4F1E0/1E4620?text=Mugdh+Reel+1'"
+            />
+          </div>
+          <div class="p-4 flex items-center justify-between">
+            <p class="text-sm font-bold text-forest">Fresh morning ghee batch</p>
+            <span class="text-xs font-semibold bg-butter border border-forest rounded-full px-2.5 py-0.5">Post 01</span>
+          </div>
+        </div>
+
+        <!-- Insta 2 -->
+        <div class="pop-card bg-white rounded-3xl overflow-hidden shrink-0 w-[82%] max-w-[320px] md:w-auto md:max-w-none snap-center reveal">
+          <div class="aspect-[4/5] bg-butter/40 overflow-hidden border-b-2 border-forest">
+            <img
+              src="../../assets/sites/mugdh/insta02.jpg"
+              alt="Mugdh Instagram post 2"
+              class="w-full h-full object-cover hover:scale-105 transition duration-500"
+              onerror="this.src='https://placehold.co/400x500/F6E394/1E4620?text=Mugdh+Reel+2'"
+            />
+          </div>
+          <div class="p-4 flex items-center justify-between">
+            <p class="text-sm font-bold text-forest">Pure aroma in every spoon</p>
+            <span class="text-xs font-semibold bg-mint border border-forest rounded-full px-2.5 py-0.5">Post 02</span>
+          </div>
+        </div>
+
+        <!-- Insta 3 -->
+        <div class="pop-card bg-white rounded-3xl overflow-hidden shrink-0 w-[82%] max-w-[320px] md:w-auto md:max-w-none snap-center reveal">
+          <div class="aspect-[4/5] bg-mint overflow-hidden border-b-2 border-forest">
+            <img
+              src="../../assets/sites/mugdh/insta03.jpg"
+              alt="Mugdh Instagram post 3"
+              class="w-full h-full object-cover hover:scale-105 transition duration-500"
+              onerror="this.src='https://placehold.co/400x500/CBE3C4/1E4620?text=Mugdh+Reel+3'"
+            />
+          </div>
+          <div class="p-4 flex items-center justify-between">
+            <p class="text-sm font-bold text-forest">Made by Gatih Foods</p>
+            <span class="text-xs font-semibold bg-sage border border-forest rounded-full px-2.5 py-0.5">Post 03</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: OFFERING FOR BULK B2B CLIENTS -->
+  <section id="b2b" class="py-16 sm:py-24 bg-forest text-cream border-b-2 border-forest">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 space-y-6 reveal">
+        <span class="inline-block bg-butter text-forest border-2 border-cream rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider">
+          Bulk &amp; B2B Supply
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold leading-tight">
+          Pure Ghee in Bulk for Your Business
+        </h2>
+        <p class="text-sage text-base sm:text-lg leading-relaxed">
+          Gatih Foods supplies fresh ghee and farm paneer to hotels, sweet shops, caterers, restaurants, and private-label brands across India. We deliver the same rich taste in every single tin.
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-4 pt-2">
+          <div class="bg-leaf/40 border-2 border-mint/60 rounded-2xl p-4">
+            <p class="font-display text-xl font-bold text-butter">15 Litre Tins</p>
+            <p class="text-sm text-cream/90 mt-1">Safe food-grade packs for kitchens and halwais.</p>
+          </div>
+          <div class="bg-leaf/40 border-2 border-mint/60 rounded-2xl p-4">
+            <p class="font-display text-xl font-bold text-butter">Private Label</p>
+            <p class="text-sm text-cream/90 mt-1">Custom jar sizes packed under your own brand name.</p>
+          </div>
+          <div class="bg-leaf/40 border-2 border-mint/60 rounded-2xl p-4">
+            <p class="font-display text-xl font-bold text-butter">On-Time Delivery</p>
+            <p class="text-sm text-cream/90 mt-1">Steady stock all year with fast transport support.</p>
+          </div>
+          <div class="bg-leaf/40 border-2 border-mint/60 rounded-2xl p-4">
+            <p class="font-display text-xl font-bold text-butter">Lab Reports</p>
+            <p class="text-sm text-cream/90 mt-1">Full quality check papers given with every order.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right B2B Quick Card -->
+      <div class="lg:col-span-6 reveal">
+        <div class="bg-cream text-forest border-2 border-butter rounded-[2rem] p-6 sm:p-8 shadow-xl">
+          <h3 class="font-display text-2xl sm:text-3xl font-bold mb-2">Who We Supply To</h3>
+          <p class="text-earth/80 text-sm sm:text-base mb-6">
+            Whether you need 100 kg or 10 tons every month, our team is ready to help.
+          </p>
+          <ul class="space-y-3 font-semibold text-sm sm:text-base mb-8">
+            <li class="flex items-center gap-3 bg-sage px-4 py-3 rounded-xl border border-forest/20">
+              <span class="w-3 h-3 rounded-full bg-leaf shrink-0"></span>
+              <span>Sweet Shops &amp; Traditional Halwais</span>
+            </li>
+            <li class="flex items-center gap-3 bg-sage px-4 py-3 rounded-xl border border-forest/20">
+              <span class="w-3 h-3 rounded-full bg-leaf shrink-0"></span>
+              <span>Hotels, Restaurants &amp; Catering Teams</span>
+            </li>
+            <li class="flex items-center gap-3 bg-sage px-4 py-3 rounded-xl border border-forest/20">
+              <span class="w-3 h-3 rounded-full bg-leaf shrink-0"></span>
+              <span>Supermarkets &amp; Organic Grocery Stores</span>
+            </li>
+            <li class="flex items-center gap-3 bg-sage px-4 py-3 rounded-xl border border-forest/20">
+              <span class="w-3 h-3 rounded-full bg-leaf shrink-0"></span>
+              <span>Food Brands Looking for Ghee Partners</span>
+            </li>
+          </ul>
+          <a
+            href="#contact"
+            class="pop-btn block w-full text-center bg-butter text-forest font-display font-bold text-base py-3.5 rounded-full"
+          >
+            Ask for Bulk Rates
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: PLANT PHOTOS & CAPACITY -->
+  <section id="plant" class="py-16 sm:py-24 bg-sage border-b-2 border-forest">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="inline-block bg-cream border-2 border-forest rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider text-forest mb-3">
+          Our Facility
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-forest">
+          Clean Modern Dairy Plant
+        </h2>
+        <p class="mt-3 text-earth/85 font-medium text-base sm:text-lg">
+          Our machines are made of food-grade steel so your ghee stays pure and untouched by hands.
+        </p>
+      </div>
+
+      <!-- Capacity Stats Strip -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-10 reveal">
+        <div class="pop-card bg-cream rounded-2xl p-5 text-center">
+          <p class="font-display text-3xl sm:text-4xl font-bold text-leaf">10,000 L</p>
+          <p class="text-xs sm:text-sm font-bold text-forest mt-1">Daily Milk Handling</p>
+        </div>
+        <div class="pop-card bg-cream rounded-2xl p-5 text-center">
+          <p class="font-display text-3xl sm:text-4xl font-bold text-leaf">500+ kg</p>
+          <p class="text-xs sm:text-sm font-bold text-forest mt-1">Daily Ghee Output</p>
+        </div>
+        <div class="pop-card bg-cream rounded-2xl p-5 text-center">
+          <p class="font-display text-3xl sm:text-4xl font-bold text-leaf">100%</p>
+          <p class="text-xs sm:text-sm font-bold text-forest mt-1">Steel Machines</p>
+        </div>
+        <div class="pop-card bg-cream rounded-2xl p-5 text-center">
+          <p class="font-display text-3xl sm:text-4xl font-bold text-leaf">FSSAI</p>
+          <p class="text-xs sm:text-sm font-bold text-forest mt-1">Safety Certified</p>
+        </div>
+      </div>
+
+      <!-- Online Reference Plant Photos -->
+      <div class="grid md:grid-cols-3 gap-6 reveal">
+        <div class="pop-card bg-white rounded-3xl overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=80"
+            alt="Clean food processing quality check"
+            class="w-full h-56 object-cover border-b-2 border-forest"
+            onerror="this.src='https://placehold.co/600x400/E4F1E0/1E4620?text=Dairy+Quality+Lab'"
+          />
+          <div class="p-4">
+            <h3 class="font-display text-lg font-bold text-forest">Quality Testing Lab</h3>
+            <p class="text-sm text-earth/80 mt-1">Every milk batch is checked before we begin cooking.</p>
+          </div>
+        </div>
+
+        <div class="pop-card bg-white rounded-3xl overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1563636619-e9143da7973b?auto=format&fit=crop&w=800&q=80"
+            alt="Fresh milk storage and dairy processing"
+            class="w-full h-56 object-cover border-b-2 border-forest"
+            onerror="this.src='https://placehold.co/600x400/CBE3C4/1E4620?text=Fresh+Milk+Line'"
+          />
+          <div class="p-4">
+            <h3 class="font-display text-lg font-bold text-forest">Clean Milk Line</h3>
+            <p class="text-sm text-earth/80 mt-1">Closed pipes keep milk cool and fresh at all times.</p>
+          </div>
+        </div>
+
+        <div class="pop-card bg-white rounded-3xl overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=800&q=80"
+            alt="Bulk packing and dispatch warehouse"
+            class="w-full h-56 object-cover border-b-2 border-forest"
+            onerror="this.src='https://placehold.co/600x400/F6E394/1E4620?text=Packing+and+Dispatch'"
+          />
+          <div class="p-4">
+            <h3 class="font-display text-lg font-bold text-forest">Packing &amp; Dispatch</h3>
+            <p class="text-sm text-earth/80 mt-1">Sealed tins and boxes ready for safe shipping.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 7: LOCATION -->
+  <section id="location" class="py-16 sm:py-24 bg-cream border-b-2 border-forest">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="pop-card bg-mint rounded-[2rem] p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div class="space-y-3 text-center md:text-left">
+          <span class="inline-block bg-cream border-2 border-forest rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider text-forest">
+            Our Location
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-forest">
+            Visit Gatih Foods
+          </h2>
+          <p class="text-earth/90 font-medium max-w-md">
+            Baghphat, on Delhi - Saharanpur Rd, near Abdullapur, Hazipur Viran, Uttar Pradesh 250101
+          </p>
+        </div>
+
+        <a
+          href="https://share.google/KyvhAunKJaE3sfIJq"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="pop-btn bg-forest text-cream font-display font-bold text-base px-8 py-4 rounded-full shrink-0 inline-flex items-center gap-2"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-4.5 7-11a7 7 0 1 0-14 0c0 6.5 7 11 7 11Z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
+          <span>Open Google Maps</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 8: CTA (WHATSAPP ENQUIRY) -->
+  <section id="contact" class="py-16 sm:py-24 bg-butter border-b-2 border-forest">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+      <div class="pop-card bg-cream rounded-[2rem] p-8 sm:p-12">
+        <span class="inline-block bg-sage border-2 border-forest rounded-full px-4 py-1 text-xs font-bold uppercase tracking-wider text-forest mb-4">
+          Talk To Us
+        </span>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-forest">
+          Ready to Order Pure Ghee?
+        </h2>
+        <p class="mt-3 text-earth/85 font-medium text-base sm:text-lg max-w-xl mx-auto">
+          Send a quick message on WhatsApp or email us for home packs, shop orders, or bulk B2B prices.
+        </p>
+
+        <!-- Simple WhatsApp Enquiry Form -->
+        <form id="waForm" class="mt-8 space-y-4 text-left max-w-lg mx-auto">
+          <div>
+            <label for="userName" class="block text-sm font-bold text-forest mb-1">Your Name</label>
+            <input
+              id="userName"
+              type="text"
+              required
+              placeholder="Write your full name"
+              class="w-full px-4 py-3 rounded-xl border-2 border-forest bg-white focus:outline-none focus:ring-2 focus:ring-leaf font-medium"
+            />
+          </div>
+          <div>
+            <label for="orderType" class="block text-sm font-bold text-forest mb-1">What Do You Need?</label>
+            <select
+              id="orderType"
+              class="w-full px-4 py-3 rounded-xl border-2 border-forest bg-white focus:outline-none focus:ring-2 focus:ring-leaf font-medium"
+            >
+              <option value="Home Order (Ghee / Paneer)">Home Order (Ghee / Paneer)</option>
+              <option value="Bulk B2B Supply (15L Tins)">Bulk B2B Supply (15L Tins)</option>
+              <option value="Private Label Packing">Private Label Packing</option>
+              <option value="Plant Visit">Plant Visit</option>
+            </select>
+          </div>
+          <div>
+            <label for="userMsg" class="block text-sm font-bold text-forest mb-1">Short Message</label>
+            <textarea
+              id="userMsg"
+              rows="3"
+              placeholder="Tell us the quantity or city"
+              class="w-full px-4 py-3 rounded-xl border-2 border-forest bg-white focus:outline-none focus:ring-2 focus:ring-leaf font-medium"
+            ></textarea>
+          </div>
+          <button
+            type="submit"
+            class="pop-btn w-full bg-leaf text-cream font-display font-bold text-lg py-4 rounded-full cursor-pointer"
+          >
+            Send WhatsApp Message
+          </button>
+        </form>
+
+        <!-- Real Email & WhatsApp line -->
+        <p class="mt-6 text-sm font-semibold text-earth/80">
+          Email: <a href="mailto:rishabh@saarrthi.co.in" class="underline text-forest">rishabh@saarrthi.co.in</a>
+          &nbsp;|&nbsp;
+          WhatsApp: <a href="https://wa.me/919810974035" target="_blank" rel="noopener noreferrer" class="underline text-forest">+91 98109 74035</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-forest text-cream py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <img
+          src="../../assets/sites/mugdh/gatihWhiteLogo-navbar.png"
+          alt="Gatih Foods"
+          class="h-8 w-auto object-contain"
+          onerror="this.outerHTML='<span class=\'font-display text-xl font-bold text-butter\'>Gatih Foods</span>'"
+        />
+        <span class="text-sage text-sm font-medium">| &nbsp;mugdh Pure Dairy</span>
+      </div>
+
+      <p class="text-xs sm:text-sm text-sage/90 text-center sm:text-right">
+        © 2026 Gatih Foods. All rights reserved. Pure vegetarian dairy products.
+      </p>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 pt-5 border-t border-mint/25 text-center text-xs sm:text-sm text-sage/90">
+      <span>
+        This is a concept website designed and developed by
+        <a
+          href="https://digigo.saarrthi.co.in"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline font-bold text-butter hover:text-cream"
+        >digigo</a>.
+      </span>
+      <button
+        type="button"
+        class="open-notice-modal ml-2 inline-flex items-center px-2.5 py-0.5 rounded-full bg-cream text-forest border border-butter text-xs font-bold hover:bg-butter transition cursor-pointer"
+      >
+        View more
+      </button>
+    </div>
+  </footer>
+
+  <!-- Concept Website Permission Modal -->
+  <div
+    id="noticeModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-forest/70 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="noticeModalTitle"
+  >
+    <div class="pop-card bg-cream text-forest rounded-3xl max-w-md w-full p-6 sm:p-8 relative">
+      <button
+        id="closeNoticeModal"
+        type="button"
+        aria-label="Close popup"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-sage border-2 border-forest font-bold text-forest hover:bg-butter transition cursor-pointer"
+      >
+        ✕
+      </button>
+      <span class="inline-block bg-butter border-2 border-forest rounded-full px-3 py-0.5 text-xs font-bold uppercase tracking-wider mb-3">
+        About This Demo
+      </span>
+      <h3 id="noticeModalTitle" class="font-display text-2xl font-bold text-forest mb-3">
+        Concept Website Notice
+      </h3>
+      <p class="text-sm sm:text-base text-earth/90 leading-relaxed mb-4">
+        This website is a concept demo designed and developed by
+        <a
+          href="https://digigo.saarrthi.co.in"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline font-bold text-leaf"
+        >digigo</a>.
+        <strong>digigo</strong> has taken permission from the actual owner to use their brand assets and images for depiction on this page.
+      </p>
+      <p class="text-sm sm:text-base text-earth/90 leading-relaxed mb-6">
+        Actual owner website:
+        <a
+          href="https://www.gatihindia.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline font-bold text-leaf break-all"
+        >https://www.gatihindia.com/</a>
+      </p>
+      <button
+        id="closeNoticeModalBtn"
+        type="button"
+        class="pop-btn w-full bg-forest text-cream font-display font-bold text-sm py-3 rounded-full cursor-pointer"
+      >
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- Minimal Message Box (no alert used) -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-forest text-cream border-2 border-butter rounded-full px-6 py-3 font-semibold text-sm shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50"
+  >
+    Opening WhatsApp chat...
+  </div>
+
+  <script>
+    // Mobile navigation toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Smooth scroll-reveal animation
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    reveals.forEach((el) => observer.observe(el));
+
+    // WhatsApp Enquiry Form Handler
+    const waForm = document.getElementById('waForm');
+    const toast = document.getElementById('toast');
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 3000);
+    }
+
+    waForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const whatsappNumber = '919810974035';
+      const name = document.getElementById('userName').value.trim();
+      const type = document.getElementById('orderType').value;
+      const msg = document.getElementById('userMsg').value.trim();
+
+      const fullText = `Hello mugdh (Gatih Foods), my name is ${name}. I want to ask about: ${type}. ${msg}`;
+      const waUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(fullText)}`;
+
+      showToast('Opening WhatsApp chat...');
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    });
+
+    // Concept Website Notice Modal
+    const noticeModal = document.getElementById('noticeModal');
+    const openNoticeButtons = document.querySelectorAll('.open-notice-modal');
+    const closeNoticeModal = document.getElementById('closeNoticeModal');
+    const closeNoticeModalBtn = document.getElementById('closeNoticeModalBtn');
+
+    function openModal() {
+      noticeModal.classList.remove('hidden');
+      noticeModal.classList.add('flex');
+    }
+
+    function closeModal() {
+      noticeModal.classList.add('hidden');
+      noticeModal.classList.remove('flex');
+    }
+
+    openNoticeButtons.forEach((btn) => btn.addEventListener('click', openModal));
+    closeNoticeModal.addEventListener('click', closeModal);
+    closeNoticeModalBtn.addEventListener('click', closeModal);
+    noticeModal.addEventListener('click', (e) => {
+      if (e.target === noticeModal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !noticeModal.classList.contains('hidden')) closeModal();
+    });
+  </script>
+</body>
+</html>
