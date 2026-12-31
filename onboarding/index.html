@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+    <meta name="googlebot" content="noindex, nofollow">
+    <title>DigiGo | Client Onboarding</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        digigo: {
+                            navy: '#00205B',
+                            navyHover: '#001742',
+                            sky: '#8CC6F0',
+                            skySoft: '#EFF6FC',
+                            slate: '#475569',
+                            border: '#E2E8F0',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #00205B;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+        /* Subtle custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 3px;
+        }
+        .input-field {
+            transition: all 0.15s ease;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: #00205B;
+            box-shadow: 0 0 0 2px rgba(140, 198, 240, 0.35);
+        }
+        .upload-zone.dragover {
+            border-color: #00205B;
+            background-color: #EFF6FC;
+        }
+        .cta-pill input:checked + span {
+            background-color: #00205B;
+            color: #FFFFFF;
+            border-color: #00205B;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-digigo-border">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-digigo-navy shrink-0">
+                    DigiGo<span class="text-digigo-sky">.</span>
+                </span>
+            </div>
+            <div class="text-[11px] sm:text-xs font-semibold text-digigo-navy bg-digigo-skySoft border border-[#CBD5E1] px-2.5 sm:px-3 py-1 rounded-full shrink-0 tracking-wide uppercase">
+                Tentative Time: 5 Mins
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        
+        <!-- Intro Header -->
+        <div class="mb-8 sm:mb-10">
+            <div class="inline-flex items-center px-3 py-1 rounded-full bg-digigo-skySoft border border-[#D8E5F2] text-[11px] font-bold tracking-widest uppercase text-digigo-navy mb-4">
+                Begin Digital Journey
+            </div>
+            <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-digigo-navy leading-tight">
+                Client Onboarding Form<span class="text-digigo-sky">.</span>
+            </h1>
+            <p class="mt-3 text-sm sm:text-base text-digigo-slate max-w-2xl leading-relaxed">
+                Please try to fill the form in one go and try providing maximum details to get the best experience.
+            </p>
+        </div>
+
+        <!-- Form -->
+        <form id="onboardingForm" class="space-y-6 sm:space-y-8" novalidate>
+
+            <!-- Section 1: Company Basics -->
+            <section class="bg-white border border-digigo-border rounded-2xl overflow-hidden">
+                <div class="px-4 sm:px-6 py-4 sm:py-5 border-b border-digigo-border bg-[#F8FAFC]">
+                    <div class="flex items-center gap-2 text-[11px] font-bold tracking-widest uppercase text-digigo-sky mb-1">
+                        <span>01</span>
+                    </div>
+                    <h2 class="font-display text-lg font-bold text-digigo-navy">Company Fundamentals</h2>
+                    <p class="text-xs text-digigo-slate mt-0.5">Core identity details displayed across your header, footer, and metadata.</p>
+                </div>
+                <div class="p-4 sm:p-6 space-y-5 sm:space-y-6">
+                    <!-- client-name -->
+                    <div>
+                        <label for="client-name" class="block text-sm font-semibold text-digigo-navy">
+                            Client / Company Name
+                        </label>
+                        <p class="text-xs text-digigo-slate mt-1 mb-2">Enter your official registered or brand name exactly as you want it displayed on the website.</p>
+                        <input type="text" id="client-name" name="client-name" placeholder="e.g., Apex Precision Components"
+                            class="input-field w-full px-3.5 py-2.5 text-sm bg-white border border-[#CBD5E1] rounded-xl text-digigo-navy placeholder-slate-400">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+                        <!-- business-type -->
+                        <div>
+                            <label for="business-type" class="block text-sm font-semibold text-digigo-navy">
+                                Business Type
+                            </label>
+                            <p class="text-xs text-digigo-slate mt-1 mb-2">Select the option that best describes your business model.</p>
+                            <select id="business-type" name="business-type"
+                                class="input-field w-full px-3.5 py-2.5 text-sm bg-white border border-[#CBD5E1] rounded-xl text-digigo-navy">
+                                <option value="">Select business type...</option>
+                                <option value="Manufacturer">Manufacturer</option>
+                                <option value="Exporter">Exporter</option>
+                                <option value="Distributor / Wholesaler">Distributor / Wholesaler</option>
+                                <option value="Retailer / E-Commerce">Retailer / E-Commerce</option>
+                                <option value="Service Provider">Service Provider</option>
+                                <option value="Trader / Supplier">Trader / Supplier</option>
+                                <option value="OEM / ODM">OEM / ODM</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <!-- industry -->
+                        <div>
+                            <label for="industry" class="block text-sm font-semibold text-digigo-navy">
+                                Industry / Sector
+                            </label>
+                            <p class="text-xs text-digigo-slate mt-1 mb-2">The primary market sector your business operates within.</p>
+                            <input type="text" id="industry" name="industry" placeholder="e.g., Automotive, Plastics, Textiles"
+                                class="input-field w-full px-3.5 py-2.5 text-sm bg-white border border-[#CBD5E1] rounded-xl text-digigo-navy placeholder-slate-400">
+                        </div>
+                    </div>
+
+                    <!-- about-company-key-details -->
+                    <div>
+                        <label for="about-company-key-details" class="block text-sm font-semibold text-digigo-navy">
+                            About Company & Key Details
+                        </label>
+                        <p class="text-xs text-digigo-slate mt-1 mb-2">Include your founding year, core mission, certifications (e.g., ISO 9001), employee count, or milestones we should highlight.</p>
+                        <textarea id="about-company-key-details" name="about-company-key-details" rows="4" placeholder="Founded in 2005, ISO 9001:2015 certified. Specializing in high-tolerance CNC components with a team of 80+ engineers..."
+                            class="input-field w-full px-3.5 py-2.5 text-sm bg-white border border-[#CBD5E1] rounded-xl text-digigo-navy placeholder-slate-400"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Products, Services & Facility -->
+            <section class="bg-white border border-digigo-border rounded-2xl overflow-hidden">
+                <div class="px-4 sm:px-6 py-4 sm:py-5 border-b border-digigo-border bg-[#F8FAFC]">
+                    <div class="flex items-center gap-2 text-[11px] font-bold tracking-widest uppercase text-digigo-sky mb-1">
+                        <span>02</span>
+                    </div>
+                    <h2 class="font-display text-lg font-bold text-digigo-navy">Offerings & Capabilities</h2>
+                    <p class="text-xs text-digigo-slate mt-0.5">Detailed breakdowns help us build clear catalog and capability pages.</p>
+                </div>
+                <div class="p-4 sm:p-6 space-y-5 sm:space-y-6">
+                    <!-- product-desc -->
+                    <div>
+                        <label for="product-desc" class="block text-sm font-semibold text-digigo-navy">
+                            Product Categories & Descriptions
+                        </label>
+                        <p class="text-xs text-digigo-slate mt-1 mb-2">List your main product lines with brief descriptions, materials used, sizes, or typical applications. Leave blank if service-only.</p>
+                        <textarea id="product-desc" name="product-desc" rows="4" placeholder="1. Industrial Valves: Stainless steel ball valves for oil & gas&#10;2. Custom Fasteners: High-tensile bolts..."
+                            class="input-field w-full px-3.5 py-2.5 text-sm bg-white border border-[#CBD5E1] rounded-xl text-digigo-navy placeholder-slate-400"></textarea>
+                    </div>
+
+                    <!-- service-offerings -->
+                    <div>
+                        <label for="service-offerings" class="block text-sm font-semibold text-digigo-navy">
+                            Service Offerings
+                        </label>
+                        <p class="text-xs text-digigo-slate mt-1 mb-2">Outline any value-added services (e.g., Custom OEM/ODM, Prototyping, On-site Maintenance, Pan-India Logistics).</p>
+                        <textarea id="service-offerings" name="service-offerings" rows="3" placeholder="e.g., Custom CAD design, surface coating, annual maintenance contracts..."
+                            class="input-field w-full px-3.5 py-2.5 text-sm bg-white border border-[#CBD5E1] rounded-xl text-digigo-navy placeholder-slate-400"></textarea>
+                    </div>
+
+                    <!-- plant-specific-details -->
+                    <div>
+                        <label for="plant-specific-details" class="block text-sm font-semibold text-digigo-navy">
+                            Plant & Infrastructure Details
+                        </label>
+                        <p class="text-xs text-digigo-slate mt-1 mb-2">Mention factory area (sq. ft.), monthly production capacity, key machinery/equipment, or in-house testing labs.</p>
+                        <textarea id="plant-specific-details" name="plant-specific-details" rows="3" placeholder="e.g., 25,000 sq. ft. facility in Rohini, 12 CNC machines, monthly capacity of 50,000 units, in-house tensile testing lab..."
+                            class="input-field w-full px-3.5 py-2.5 text-sm bg-white border border-[#CBD5E1] rounded-xl text-digigo-navy placeholder-slate-400"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Trust & Proof -->
+            <section class="bg-white border border-digigo-border rounded-2xl overflow-hidden">
+                <div class="px-4 sm:px-6 py-4 sm:py-5 border-b border-digigo-border bg-[#F8FAFC]">
+                    <div class="flex items-center gap-2 text-[11px] font-bold tracking-widest uppercase text-digigo-sky mb-1">
+                        <span>03</span>
+                    </div>
+                    <h2 class="font-display text-lg font-bold text-digigo-navy">Social Proof & Credibility</h2>
+                    <p class="text-xs text-digigo-slate mt-0.5">Elements that build immediate confidence with prospective buyers.</p>
+                </div>
+                <div class="p-4 sm:p-6 space-y-5 sm:space-y-6">
+                    <!-- key-clientele -->
+                    <div>
+                        <label for="key-clientele" class="block text-sm font-semibold text-digigo-navy">
+                            Key Clientele
+                        </label>
+                        <p class="text-xs text-digigo-slate mt-1 mb-2">List notable companies, brands, or industries you serve (comma-separated). We will showcase their names/logos.</p>
+                        <input type="text" id="key-clientele" name="key-clientele" placeholder="e.g., Tata Motors, Larsen & Toubro, Havells, BHEL"
+                            class="input-field w-full px-3.5 py-2.5 text-sm bg-white border border-[#CBD5E1] rounded-xl text-digigo-navy placeholder-slate-400">
+                    </div>
+
+                    <!-- testimonial-names -->
+                    <div>
+                        <label for="testimonial-names" class="block text-sm font-semibold text-digigo-navy">
+                            Testimonials
+                        </label>
+                        <p class="text-xs text-digigo-slate mt-1 mb-2">Just share the client company name, owner/contact name, and the key thing they appreciate (e.g., quality, fast delivery). We'll write the quotes for you.</p>
+                        <textarea id="testimonial-names" name="testimonial-names" rows="3" placeholder="e.g.,&#10;• XYZ Corp — Rajesh Sharma (Owner) — Timely delivery & consistent quality&#10;• ABC Traders — Neha Verma (Director) — Responsive support"
+                            class="input-field w-full px-3.5 py-2.5 text-sm bg-white border border-[#CBD5E1] rounded-xl text-digigo-navy placeholder-slate-400"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Website Goals & Contact Setup -->
+            <section class="bg-white border border-digigo-border rounded-2xl overflow-hidden">
+                <div class="px-4 sm:px-6 py-4 sm:py-5 border-b border-digigo-border bg-[#F8FAFC]">
+                    <div class="flex items-center gap-2 text-[11px] font-bold tracking-widest uppercase text-digigo-sky mb-1">
+                        <span>04</span>
+                    </div>
+                    <h2 class="font-display text-lg font-bold text-digigo-navy">Goals, Design & Lead Capture</h2>
+                    <p class="text-xs text-digigo-slate mt-0.5">Configure how visitors reach you and the visual direction of the site.</p>
+                </div>
+                <div class="p-4 sm:p-6 space-y-5 sm:space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+                        <!-- website-purpose -->
+                        <div>
+                            <label for="website-purpose" class="block text-sm font-semibold text-digigo-navy">
+                                Primary Website Purpose
+                            </label>
+                            <p class="text-xs text-digigo-slate mt-1 mb-2">What is the #1 action you want visitors to take?</p>
+                            <select id="website-purpose" name="website-purpose"
+                                class="input-field w-full px-3.5 py-2.5 text-sm bg-white border border-[#CBD5E1] rounded-xl text-digigo-navy">
+                                <option value="">Select primary goal...</option>
+                                <option value="Lead Generation / Inquiry Forms">Lead Generation / Inquiry Forms</option>
+                                <option value="Digital Product Catalog">Digital Product Catalog</option>
+                                <option value="Corporate Credibility / Brochure">Corporate Credibility / Brochure</option>
+                                <option value="Direct Sales / E-Commerce">Direct Sales / E-Commerce</option>
+                            </select>
+                        </div>
+
+                        <!-- theme-selected -->
+                        <div>
+                            <label for="theme-selected" class="block text-sm font-semibold text-digigo-navy">
+                                Preferred Visual Theme
+                            </label>
+                            <p class="text-xs text-digigo-slate mt-1 mb-2">Describe the look, feel, or colors you prefer (e.g., clean light, bold dark, navy & white).</p>
+                            <input type="text" id="theme-selected" name="theme-selected" placeholder="e.g., Clean light corporate with navy accents"
+                                class="input-field w-full px-3.5 py-2.5 text-sm bg-white border border-[#CBD5E1] rounded-xl text-digigo-navy placeholder-slate-400">
+                        </div>
+                    </div>
+
+                    <!-- cta-mode (Multi-select) -->
+                    <div>
+                        <span class="block text-sm font-semibold text-digigo-navy">
+                            Preferred CTA Mode
+                        </span>
+                        <p class="text-xs text-digigo-slate mt-1 mb-3">Select one or more ways visitors should contact you.</p>
+                        <div class="flex flex-wrap gap-2.5">
+                            <label class="cta-pill cursor-pointer select-none">
+                                <input type="checkbox" name="cta-mode-option" value="WhatsApp" class="sr-only">
+                                <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#CBD5E1] bg-white text-sm font-medium text-digigo-navy transition-colors hover:border-digigo-navy">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                    WhatsApp
+                                </span>
+                            </label>
+                            <label class="cta-pill cursor-pointer select-none">
+                                <input type="checkbox" name="cta-mode-option" value="Call" class="sr-only">
+                                <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#CBD5E1] bg-white text-sm font-medium text-digigo-navy transition-colors hover:border-digigo-navy">
+                                    <i data-lucide="phone" class="w-4 h-4"></i>
+                                    Call
+                                </span>
+                            </label>
+                            <label class="cta-pill cursor-pointer select-none">
+                                <input type="checkbox" name="cta-mode-option" value="Email" class="sr-only">
+                                <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-[#CBD5E1] bg-white text-sm font-medium text-digigo-navy transition-colors hover:border-digigo-navy">
+                                    <i data-lucide="mail" class="w-4 h-4"></i>
+                                    Email
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+                        <!-- cta-mobile/call -->
+                        <div>
+                            <label for="cta-mobile/call" class="block text-sm font-semibold text-digigo-navy">
+                                Contact Number
+                            </label>
+                            <p class="text-xs text-digigo-slate mt-1 mb-2">Mobile/WhatsApp number for inquiries.</p>
+                            <input type="tel" id="cta-mobile/call" name="cta-mobile/call" placeholder="+91 98765 43210"
+                                class="input-field w-full px-3.5 py-2.5 text-sm bg-white border border-[#CBD5E1] rounded-xl text-digigo-navy placeholder-slate-400">
+                        </div>
+
+                        <!-- cta-email -->
+                        <div>
+                            <label for="cta-email" class="block text-sm font-semibold text-digigo-navy">
+                                Inquiry Email
+                            </label>
+                            <p class="text-xs text-digigo-slate mt-1 mb-2">Where form submissions should land.</p>
+                            <input type="email" id="cta-email" name="cta-email" placeholder="sales@company.com"
+                                class="input-field w-full px-3.5 py-2.5 text-sm bg-white border border-[#CBD5E1] rounded-xl text-digigo-navy placeholder-slate-400">
+                        </div>
+                    </div>
+
+                    <!-- maps-url -->
+                    <div>
+                        <label for="maps-url" class="block text-sm font-semibold text-digigo-navy">
+                            Google Maps Location URL
+                        </label>
+                        <p class="text-xs text-digigo-slate mt-1 mb-2">Open Google Maps, find your office/plant, click Share, and paste the link here for the Contact page embed.</p>
+                        <input type="url" id="maps-url" name="maps-url" placeholder="https://maps.app.goo.gl/..."
+                            class="input-field w-full px-3.5 py-2.5 text-sm bg-white border border-[#CBD5E1] rounded-xl text-digigo-navy placeholder-slate-400">
+                    </div>
+
+                    <!-- any-special-notes -->
+                    <div>
+                        <label for="any-special-notes" class="block text-sm font-semibold text-digigo-navy">
+                            Special Notes or Reference Websites
+                        </label>
+                        <p class="text-xs text-digigo-slate mt-1 mb-2">Share links to any competitor sites you like, specific color hex codes, or launch deadlines.</p>
+                        <textarea id="any-special-notes" name="any-special-notes" rows="3" placeholder="e.g., We like the clean layout of competitor.com. Brand primary color is Navy Blue (#00205B)."
+                            class="input-field w-full px-3.5 py-2.5 text-sm bg-white border border-[#CBD5E1] rounded-xl text-digigo-navy placeholder-slate-400"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Media & Asset Uploads -->
+            <section class="bg-white border border-digigo-border rounded-2xl overflow-hidden">
+                <div class="px-4 sm:px-6 py-4 sm:py-5 border-b border-digigo-border bg-[#F8FAFC]">
+                    <div class="flex items-center gap-2 text-[11px] font-bold tracking-widest uppercase text-digigo-sky mb-1">
+                        <span>05</span>
+                    </div>
+                    <h2 class="font-display text-lg font-bold text-digigo-navy">Media & Asset Uploads</h2>
+                    <p class="text-xs text-digigo-slate mt-0.5 break-words">Photos are securely saved and automatically organized by category for our design team.</p>
+                </div>
+                <div class="p-4 sm:p-6 space-y-6 sm:space-y-8">
+                    
+                    <!-- Plant Photos -->
+                    <div>
+                        <label class="block text-sm font-semibold text-digigo-navy">Plant & Facility Photos</label>
+                        <p class="text-xs text-digigo-slate mt-1 mb-3">Upload clear, horizontal photos of your exterior, machinery, assembly lines, and testing labs (Max 5MB per file recommended).</p>
+                        <div class="upload-zone border-2 border-dashed border-[#CBD5E1] rounded-2xl p-5 sm:p-6 text-center cursor-pointer hover:border-digigo-navy transition-colors" data-target="plantFiles">
+                            <input type="file" id="plantFiles" multiple accept="image/*" class="hidden">
+                            <i data-lucide="factory" class="w-7 h-7 text-digigo-sky mx-auto mb-2"></i>
+                            <p class="text-sm font-semibold text-digigo-navy">Tap to upload or drag & drop plant photos</p>
+                            <p class="text-xs text-digigo-slate mt-1">JPG, PNG, WEBP</p>
+                        </div>
+                        <ul id="plantFilesList" class="mt-3 space-y-2 text-xs text-digigo-slate"></ul>
+                    </div>
+
+                    <!-- Product Photos -->
+                    <div>
+                        <label class="block text-sm font-semibold text-digigo-navy">Product Photos</label>
+                        <p class="text-xs text-digigo-slate mt-1 mb-3">Upload high-resolution product images. Tip: rename files to match the product name (e.g., <span class="font-mono text-digigo-navy">ball-valve-2inch.jpg</span>).</p>
+                        <div class="upload-zone border-2 border-dashed border-[#CBD5E1] rounded-2xl p-5 sm:p-6 text-center cursor-pointer hover:border-digigo-navy transition-colors" data-target="productFiles">
+                            <input type="file" id="productFiles" multiple accept="image/*" class="hidden">
+                            <i data-lucide="package" class="w-7 h-7 text-digigo-sky mx-auto mb-2"></i>
+                            <p class="text-sm font-semibold text-digigo-navy">Tap to upload or drag & drop product photos</p>
+                            <p class="text-xs text-digigo-slate mt-1">JPG, PNG, WEBP</p>
+                        </div>
+                        <ul id="productFilesList" class="mt-3 space-y-2 text-xs text-digigo-slate"></ul>
+                    </div>
+
+                    <!-- Team Photos -->
+                    <div>
+                        <label class="block text-sm font-semibold text-digigo-navy">Team & Leadership Photos</label>
+                        <p class="text-xs text-digigo-slate mt-1 mb-3">Upload headshots of founders/directors or group photos for the About Us page.</p>
+                        <div class="upload-zone border-2 border-dashed border-[#CBD5E1] rounded-2xl p-5 sm:p-6 text-center cursor-pointer hover:border-digigo-navy transition-colors" data-target="teamFiles">
+                            <input type="file" id="teamFiles" multiple accept="image/*" class="hidden">
+                            <i data-lucide="users" class="w-7 h-7 text-digigo-sky mx-auto mb-2"></i>
+                            <p class="text-sm font-semibold text-digigo-navy">Tap to upload or drag & drop team photos</p>
+                            <p class="text-xs text-digigo-slate mt-1">JPG, PNG, WEBP</p>
+                        </div>
+                        <ul id="teamFilesList" class="mt-3 space-y-2 text-xs text-digigo-slate"></ul>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Submit Action Bar -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 pb-6">
+                <p class="text-xs text-digigo-slate text-center sm:text-left">
+                    Your data and assets are transmitted securely to DigiGo Agency.
+                </p>
+                <button type="submit" id="submitBtn"
+                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-digigo-navy hover:bg-digigo-navyHover text-white text-sm font-semibold rounded-full shadow-sm transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                    <span>Submit Onboarding</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </form>
+    </main>
+
+    <!-- Status / Feedback Modal (No native alert) -->
+    <div id="statusModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-digigo-navy/40 backdrop-blur-sm p-4">
+        <div class="bg-white border border-digigo-border rounded-2xl shadow-xl max-w-md w-full p-6 text-center">
+            <div id="modalIcon" class="w-12 h-12 rounded-full mx-auto flex items-center justify-center mb-4 bg-digigo-skySoft text-digigo-navy">
+                <!-- Dynamic icon -->
+            </div>
+            <h3 id="modalTitle" class="font-display text-lg font-bold text-digigo-navy">Submitting...</h3>
+            <p id="modalMessage" class="text-sm text-digigo-slate mt-2 leading-relaxed">
+                Saving your details securely to our backend. Please do not close this tab.
+            </p>
+            <div id="modalProgress" class="mt-4 w-full bg-digigo-skySoft rounded-full h-1.5 overflow-hidden hidden">
+                <div id="modalProgressBar" class="bg-digigo-navy h-1.5 rounded-full transition-all duration-700 ease-out w-1/4"></div>
+            </div>
+            <button id="modalCloseBtn" class="hidden mt-6 w-full py-2.5 px-4 bg-digigo-navy hover:bg-digigo-navyHover text-white text-sm font-semibold rounded-full transition-colors">
+                Done
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Deployed Google Apps Script Web App URL
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwtzqK8jARYKluI4VfSNIHVM8BqNazrWITdfJuO-ja8DFh7zGdx6tdK8tcrQgoLYdhc/exec';
+
+        // Store selected files in memory per category
+        const fileStore = {
+            plantFiles: [],
+            productFiles: [],
+            teamFiles: []
+        };
+
+        // Setup Drag & Drop and Click handlers for upload zones
+        document.querySelectorAll('.upload-zone').forEach(zone => {
+            const targetId = zone.dataset.target;
+            const input = document.getElementById(targetId);
+
+            zone.addEventListener('click', () => input.click());
+
+            zone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                zone.classList.add('dragover');
+            });
+
+            zone.addEventListener('dragleave', () => {
+                zone.classList.remove('dragover');
+            });
+
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                zone.classList.remove('dragover');
+                handleFiles(targetId, e.dataTransfer.files);
+            });
+
+            input.addEventListener('change', (e) => {
+                handleFiles(targetId, e.target.files);
+                input.value = ''; // Reset input so same file can be re-selected if removed
+            });
+        });
+
+        function handleFiles(targetId, files) {
+            const maxFiles = 15;
+            Array.from(files).forEach(file => {
+                if (fileStore[targetId].length >= maxFiles) return;
+                if (!file.type.startsWith('image/')) return;
+                fileStore[targetId].push(file);
+            });
+            renderFileList(targetId);
+        }
+
+        function removeFile(targetId, index) {
+            fileStore[targetId].splice(index, 1);
+            renderFileList(targetId);
+        }
+
+        function renderFileList(targetId) {
+            const listEl = document.getElementById(`${targetId}List`);
+            listEl.innerHTML = '';
+
+            fileStore[targetId].forEach((file, idx) => {
+                const sizeKB = (file.size / 1024).toFixed(0);
+                const sizeLabel = sizeKB > 1024 ? `${(sizeKB / 1024).toFixed(1)} MB` : `${sizeKB} KB`;
+
+                const li = document.createElement('li');
+                li.className = 'flex items-center justify-between px-3 py-2 bg-[#F8FAFC] border border-digigo-border rounded-xl';
+                li.innerHTML = `
+                    <div class="flex items-center gap-2 truncate pr-2">
+                        <i data-lucide="image" class="w-4 h-4 text-digigo-sky shrink-0"></i>
+                        <span class="truncate font-medium text-digigo-navy">${file.name}</span>
+                        <span class="text-slate-400 shrink-0">(${sizeLabel})</span>
+                    </div>
+                    <button type="button" class="text-slate-400 hover:text-red-600 transition-colors p-1 shrink-0" onclick="removeFile('${targetId}', ${idx})">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                `;
+                listEl.appendChild(li);
+            });
+            lucide.createIcons();
+        }
+
+        // Helper: Convert File to Base64 payload
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onload = () => {
+                    const base64String = reader.result.split(',')[1];
+                    resolve({
+                        name: file.name,
+                        mimeType: file.type,
+                        data: base64String
+                    });
+                };
+                reader.onerror = error => reject(error);
+            });
+        }
+
+        // Modal controls
+        const statusModal = document.getElementById('statusModal');
+        const modalIcon = document.getElementById('modalIcon');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalMessage = document.getElementById('modalMessage');
+        const modalProgress = document.getElementById('modalProgress');
+        const modalCloseBtn = document.getElementById('modalCloseBtn');
+
+        function showModal(type, title, message) {
+            statusModal.classList.remove('hidden');
+            statusModal.classList.add('flex');
+            modalTitle.textContent = title;
+            modalMessage.textContent = message;
+
+            if (type === 'loading') {
+                modalIcon.className = 'w-12 h-12 rounded-full mx-auto flex items-center justify-center mb-4 bg-digigo-skySoft text-digigo-navy';
+                modalIcon.innerHTML = '<i data-lucide="loader-2" class="w-6 h-6 animate-spin"></i>';
+                modalProgress.classList.remove('hidden');
+                modalCloseBtn.classList.add('hidden');
+            } else if (type === 'success') {
+                modalIcon.className = 'w-12 h-12 rounded-full mx-auto flex items-center justify-center mb-4 bg-emerald-50 text-emerald-600';
+                modalIcon.innerHTML = '<i data-lucide="check" class="w-6 h-6"></i>';
+                modalProgress.classList.add('hidden');
+                modalCloseBtn.classList.remove('hidden');
+            } else {
+                modalIcon.className = 'w-12 h-12 rounded-full mx-auto flex items-center justify-center mb-4 bg-red-50 text-red-600';
+                modalIcon.innerHTML = '<i data-lucide="alert-circle" class="w-6 h-6"></i>';
+                modalProgress.classList.add('hidden');
+                modalCloseBtn.classList.remove('hidden');
+            }
+            lucide.createIcons();
+        }
+
+        modalCloseBtn.addEventListener('click', () => {
+            statusModal.classList.add('hidden');
+            statusModal.classList.remove('flex');
+        });
+
+        // Handle Form Submission
+        document.getElementById('onboardingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+
+            const progressBar = document.getElementById('modalProgressBar');
+            const statusSteps = [
+                { title: 'Saving details...', msg: 'Securely transmitting your company brief and preferences.', width: '25%' },
+                { title: 'Organizing photos...', msg: 'Sorting your uploaded plant, product, and team assets.', width: '55%' },
+                { title: 'Setting up workspace...', msg: 'Preparing your project folder for the DigiGo design team.', width: '80%' },
+                { title: 'Finalizing submission...', msg: 'Almost done! Wrapping everything up securely.', width: '92%' }
+            ];
+
+            let stepIndex = 0;
+            showModal('loading', statusSteps[0].title, statusSteps[0].msg);
+            if (progressBar) progressBar.style.width = statusSteps[0].width;
+
+            const progressInterval = setInterval(() => {
+                stepIndex++;
+                if (stepIndex < statusSteps.length) {
+                    modalTitle.textContent = statusSteps[stepIndex].title;
+                    modalMessage.textContent = statusSteps[stepIndex].msg;
+                    if (progressBar) progressBar.style.width = statusSteps[stepIndex].width;
+                }
+            }, 2200);
+
+            try {
+                // Collect form fields matching exact GSheet header names
+                const formData = new FormData(e.target);
+                const fields = {};
+                for (let [key, value] of formData.entries()) {
+                    if (key === 'cta-mode-option') continue;
+                    fields[key] = value.trim();
+                }
+
+                // Join multi-select CTA mode checkboxes
+                const selectedCtas = Array.from(document.querySelectorAll('input[name="cta-mode-option"]:checked'))
+                    .map(cb => cb.value);
+                fields['cta-mode'] = selectedCtas.join(', ');
+
+                // Convert uploaded images to base64
+                const [plantPhotos, productPhotos, teamPhotos] = await Promise.all([
+                    Promise.all(fileStore.plantFiles.map(fileToBase64)),
+                    Promise.all(fileStore.productFiles.map(fileToBase64)),
+                    Promise.all(fileStore.teamFiles.map(fileToBase64))
+                ]);
+
+                const payload = {
+                    fields,
+                    files: {
+                        plant: plantPhotos,
+                        product: productPhotos,
+                        team: teamPhotos
+                    }
+                };
+
+                // Send as text/plain to avoid CORS preflight restrictions on Google Apps Script
+                const response = await fetch(SCRIPT_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json();
+                clearInterval(progressInterval);
+
+                if (result.status === 'success') {
+                    showModal(
+                        'success',
+                        'Onboarding Complete',
+                        'Thank you! Your project details and photos have been securely saved and organized for the DigiGo team.'
+                    );
+                    e.target.reset();
+                    fileStore.plantFiles = [];
+                    fileStore.productFiles = [];
+                    fileStore.teamFiles = [];
+                    renderFileList('plantFiles');
+                    renderFileList('productFiles');
+                    renderFileList('teamFiles');
+                } else {
+                    throw new Error(result.message || 'Server returned an error.');
+                }
+
+            } catch (err) {
+                clearInterval(progressInterval);
+                showModal(
+                    'error',
+                    'Submission Failed',
+                    `Something went wrong while saving your data: ${err.message}. Please try again.`
+                );
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
